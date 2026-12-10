@@ -1,1 +1,23 @@
 
+<!DOCTYPE html>
+<html dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1GAMES</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>body{background:#0a0f1e;color:#fff;text-align:center;font-family:system-ui;padding:20px}button{background:#facc15;border:0;padding:14px;border-radius:10px;font-weight:800;width:100%;margin:8px 0}input{width:100%;padding:12px;border-radius:10px;margin:6px 0}</style>
+</head><body><h1>1GAMES ✈️</h1><p>Aviator Morocco - Supabase Connected</p>
+<input id="phone" placeholder="06/07/05 - 10 أرقام">
+<input id="pass" type="password" placeholder="كلمة السر 6+">
+<button onclick="login()">دخول</button>
+<p id="msg"></p>
+<p>Cash Plus: 0762605846<br>Attijari: 007330001272330040118055<br>PayPal: oussamsjdaa@gmail.com</p>
+<script>
+const sb=supabase.createClient('https://hgvqzgssmsntbgbezra.supabase.co','sb_publishable_NWXWxm1l9JlSq0NbAVlNjA_ekmy36JY');
+async function login(){
+let phone=document.getElementById('phone').value;
+let pass=document.getElementById('pass').value;
+let d=await sb.from('users').select('*').eq('phone',phone).maybeSingle();
+if(!d.data){await sb.from('users').insert({phone,password:pass,balance:0,bonus:0});}
+document.getElementById('msg').innerText='مرحبا '+phone+' - متصل بالسيرفر ✅';
+}
+</script></body></html>
