@@ -1,106 +1,77 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>1GAMES - Aviator</title>
-<style>
-*{box-sizing:border-box;font-family:system-ui,Arial}body{margin:0;background:#0a0f2a;color:#fff}
-.top{display:flex;justify-content:space-between;align-items:center;padding:14px;background:#0d1440}
-.logo{font-weight:900;font-size:22px;cursor:pointer;user-select:none}
-.bal{color:#ffd700;font-size:22px;font-weight:900}
-.card{background:#131a4a;margin:12px;border-radius:14px;padding:16px}
-input{width:100%;padding:13px;border-radius:10px;border:1px solid #2a3570;background:#0a0f2a;color:#fff;margin:7px 0;font-size:16px}
-.btn{width:100%;padding:13px;border:0;border-radius:10px;background:#ffd700;font-weight:900;font-size:17px;cursor:pointer;color:#000}
-.btn2{background:#22c55e;color:#fff;padding:12px;border-radius:10px;border:0;font-weight:900;cursor:pointer;width:100%}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.game{height:230px;background:linear-gradient(#0d2a5a,#050a20);border-radius:12px;position:relative;overflow:hidden;text-align:center}
-.mult{font-size:54px;font-weight:900;color:#22ff88;padding-top:18px}
-.rocket{font-size:52px;position:absolute;left:50%;bottom:18px;transform:translateX(-50%)}
-.live{font-size:14px}.win{color:#22ff88}.lose{color:#ff5555}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px}
-.tab{background:#1a2360;border:0;color:#fff;padding:11px;border-radius:10px;cursor:pointer}
-.tab.on{background:#ffd700;color:#000;font-weight:900}
-.hide{display:none}.small{font-size:12px;color:#bbb;line-height:1.7}
-.err{color:#ff7777;text-align:center}.ok{color:#22ff88;text-align:center}
-.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #222}
-</style>
-</head>
-<body>
-<div class="top"><div><button onclick="logout()" style="background:#e11d48;color:#fff;border:0;padding:9px 13px;border-radius:9px">خروج</button></div><div style="text-align:center"><div class="bal" id="balTop">MAD 0.00</div><small>🔒 بونيس: <span id="bonusTop">0.00</span></small></div><div class="logo" id="logo">1GAMES</div></div>
+-- supabase.sql
+-- RLS allow-all for this template. Production should restrict per user.
 
-<div class="card" id="loginCard">
-<h2 style="text-align:center">تسجيل الدخول</h2>
-<p class="small" style="text-align:center">نمرة: 10 أرقام تبدا بـ 06 / 07 / 05 - كلمة السر: +6 حروف</p>
-<input id="phone" placeholder="06XXXXXXXX" maxlength="10">
-<input id="pass" type="password" placeholder="كلمة السر">
-<div id="loginMsg"></div>
-<button class="btn" onclick="doLogin()">دخول</button>
-<p class="small" style="text-align:center">ما عندكش حساب؟ سجل حساب جديد من تحت.</p>
-<button class="btn2" onclick="doRegister()">تسجيل حساب جديد</button>
-<p class="small" style="text-align:center">الدخول ما كيصاوبش حساب بوحدو. إلا ما كاينش الحساب غادي يقول الحساب غير موجود.</p>
-</div>
+create table if not exists users (
+  id uuid primary key default gen_random_uuid(),
+  phone text unique not null,
+  password_hash text not null,
+  real_balance numeric(12,2) not null default 0,
+  bonus_balance numeric(12,2) not null default 0,
+  bonus_locked numeric(12,2) not null default 0,
+  wagering_required numeric(12,2) not null default 0,
+  total_deposits int not null default 0,
+  kyc_status text not null default 'pending',
+  created_at timestamptz not null default now()
+);
 
-<div id="app" class="hide">
-<div class="card">
-<div class="game"><div class="mult" id="mult">x1.00</div><div id="timer">الجولة الجاية ف 10 ثواني</div><div class="rocket" id="rocket">🚀</div></div>
-<div style="margin-top:10px" class="grid2">
-<div><input id="bet1" value="10" type="number"><button class="btn2" onclick="placeBet(1)">BET 1</button></div>
-<div><input id="bet2" value="10" type="number"><button class="btn2" onclick="placeBet(2)">BET 2</button></div>
-</div>
-<p class="small" style="text-align:center">Auto Cashout: 2.00x</p>
-<button class="btn2" style="background:#f59e0b" onclick="cashout()">Cashout ف <span id="cashLabel">x1.00</span></button>
-</div>
-<div class="card"><b>🔴 Live Bets</b><div id="liveBets"></div></div>
-<div class="tabs"><button class="tab on" onclick="showTab('dep',this)">💰 شحن</button><button class="tab" onclick="showTab('with',this)">💸 سحب</button><button class="tab" onclick="showTab('kyc',this)">🪪 KYC</button><button class="tab" onclick="showTab('bonus',this)">🎁 بونيس</button></div>
-<div class="card" id="tab-dep">
-<h3>الشحن - 50 إلى 5000 MAD - 0% رسوم</h3>
-<p class="small"><b>Cash Plus:</b> 0762605846<br><b>Attijariwafa:</b> 007330001272330040118055<br><b>【entity-PayPal¦canonical_name=PayPal】:</b> oussamsjdaa@gmail.com<br>الاسم: OUSSAMA JDAA<br>رقم الحساب: 898788347</p>
-<input id="depAmt" type="number" placeholder="المبلغ 50 - 5000">
-<input id="depRef" placeholder="رقم الوصل - ضروري">
-<button class="btn" onclick="sendDeposit()">إرسال طلب الشحن</button>
-<div id="depMsg"></div><h4>طلباتي</h4><div id="myDeposits"></div>
-</div>
-<div class="card hide" id="tab-with"><h3>السحب - من 90 MAD</h3><input id="withAmt" type="number" placeholder="المبلغ - من 90"><input id="withRef" placeholder="رقم الوصل - ضروري"><button class="btn" onclick="sendWithdraw()">إرسال طلب السحب</button><div id="withMsg"></div><p class="small">السحب فوق 500 كيحتاج KYC.</p></div>
-<div class="card hide" id="tab-kyc"><h3>KYC - التحقق من الهوية</h3><input id="kycName" placeholder="الاسم الكامل"><input id="kycCin" placeholder="رقم البطاقة"><button class="btn" onclick="sendKyc()">إرسال KYC</button><div id="kycMsg"></div></div>
-<div class="card hide" id="tab-bonus"><h3>🎁 البونيس</h3><p>البونيس المقفول: <b id="bonusBox">0.00</b> MAD</p><p class="small">أول شحن +50% بونيس فمحفظة بوحدها، ما مخلطش مع الفلوس الحقيقية. كيتفتح بعد 10x wagering.</p><p class="small">التقدم: <span id="wagerBox">0</span> / 10x</p></div>
-<div class="card hide" id="adminCard"><h3>🔐 لوحة الأدمن</h3><div id="adminLogin"><input id="adminPass" type="password" placeholder="كود الأدمن"><button class="btn" onclick="adminLogin()">دخول الأدمن</button><p class="small">الأكواد: admin123 - 2026 - OUSSAMA2026 - V35 - ADMIN35 - V38</p></div><div id="adminPanel" class="hide"><h4>طلبات الشحن</h4><div id="adminDeps"></div><h4>اللاعبين</h4><div id="adminUsers"></div><h4>KYC</h4><div id="adminKyc"></div></div></div>
-<p class="small" style="text-align:center;padding:10px">خدمة الزبناء: WhatsApp +49 1573 3564425 - المغرب 0762605846</p>
-</div>
-<script>
-let users=JSON.parse(localStorage.getItem('g_users')||'{}');
-let cur=localStorage.getItem('g_cur')||'';
-let deposits=JSON.parse(localStorage.getItem('g_deps')||'[]');
-let kycs=JSON.parse(localStorage.getItem('g_kyc')||'[]');
-let myBets={1:0,2:0},myActive=false,curMult=1,crashed=false,countdown=10,wager=parseFloat(localStorage.getItem('g_wager')||'0');
-let clicks=0;document.getElementById('logo').onclick=()=>{clicks++;if(clicks>=5){document.getElementById('adminCard').classList.remove('hide');clicks=0;}};
-function save(){localStorage.setItem('g_users',JSON.stringify(users));localStorage.setItem('g_deps',JSON.stringify(deposits));localStorage.setItem('g_kyc',JSON.stringify(kycs));localStorage.setItem('g_wager',String(wager));}
-function validPhone(p){return /^(06|07|05)\d{8}$/.test(p)}
-function refresh(){if(!cur)return;let u=users[cur];document.getElementById('balTop').textContent='MAD '+u.balance.toFixed(2);document.getElementById('bonusTop').textContent=u.bonus.toFixed(2);document.getElementById('bonusBox').textContent=u.bonus.toFixed(2);document.getElementById('wagerBox').textContent=wager.toFixed(1);renderMyDeps();renderAdmin();}
-function showApp(){document.getElementById('loginCard').classList.add('hide');document.getElementById('app').classList.remove('hide');refresh();}
-if(cur&&users[cur])showApp();
-function doLogin(){let p=document.getElementById('phone').value.trim(),pw=document.getElementById('pass').value;let m=document.getElementById('loginMsg');if(!validPhone(p)){m.innerHTML='<p class="err">النمرة خاصها 10 أرقام وتبدا بـ 06 / 07 / 05</p>';return;}if(pw.length<6){m.innerHTML='<p class="err">كلمة السر خاصها +6 حروف</p>';return;}if(!users[p]){m.innerHTML='<p class="err">الحساب غير موجود. سجل حساب جديد.</p>';return;}if(users[p].pass!==pw){m.innerHTML='<p class="err">كلمة السر غالطة.</p>';return;}cur=p;localStorage.setItem('g_cur',p);m.innerHTML='<p class="ok">مرحبا بيك</p>';showApp();}
-function doRegister(){let p=document.getElementById('phone').value.trim(),pw=document.getElementById('pass').value;let m=document.getElementById('loginMsg');if(!validPhone(p)){m.innerHTML='<p class="err">النمرة خاصها 10 أرقام وتبدا بـ 06 / 07 / 05</p>';return;}if(pw.length<6){m.innerHTML='<p class="err">كلمة السر خاصها +6 حروف</p>';return;}if(users[p]){m.innerHTML='<p class="err">هاد الحساب كاين من قبل. دخل بيه.</p>';return;}users[p]={pass:pw,balance:0,bonus:0,firstDep:true};save();cur=p;localStorage.setItem('g_cur',p);m.innerHTML='<p class="ok">تسال الحساب. الرصيد 0</p>';showApp();}
-function logout(){cur='';localStorage.removeItem('g_cur');location.reload();}
-function showTab(id,el){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));el.classList.add('on');['dep','with','kyc','bonus'].forEach(x=>document.getElementById('tab-'+x).classList.add('hide'));document.getElementById('tab-'+id).classList.remove('hide');}
-function placeBet(n){let amt=parseFloat(document.getElementById('bet'+n).value||'0');if(!cur||!users[cur])return;if(amt<=0||amt>users[cur].balance){alert('الرصيد ما كافيش');return;}if(myActive){alert('الجولة بدات');return;}users[cur].balance-=amt;myBets[n]=amt;myActive=true;save();refresh();}
-function cashout(){if(!myActive||crashed)return;let total=0;for(let k in myBets){if(myBets[k])total+=myBets[k]*curMult;}users[cur].balance+=total;wager+=total/10;myBets={1:0,2:0};myActive=false;save();refresh();alert('ربحتي '+total.toFixed(2)+' MAD');}
-function sendDeposit(){let a=parseFloat(document.getElementById('depAmt').value||'0'),r=document.getElementById('depRef').value.trim();let m=document.getElementById('depMsg');if(a<50||a>5000){m.innerHTML='<p class="err">المبلغ من 50 حتى 5000</p>';return;}if(!r){m.innerHTML='<p class="err">رقم الوصل ضروري</p>';return;}deposits.push({phone:cur,amt:a,ref:r,status:'pending'});save();refresh();m.innerHTML='<p class="ok">تصيفط الطلب. تسنى الأدمن يأكدو.</p>';}
-function renderMyDeps(){document.getElementById('myDeposits').innerHTML=deposits.filter(d=>d.phone===cur).map(d=>`<div class="row"><span>${d.amt} MAD - ${d.ref}</span><span>${d.status}</span></div>`).join('')||'ماكاين والو';}
-function sendWithdraw(){let a=parseFloat(document.getElementById('withAmt').value||'0'),r=document.getElementById('withRef').value.trim();let m=document.getElementById('withMsg');if(a<90){m.innerHTML='<p class="err">السحب من 90</p>';return;}if(!r){m.innerHTML='<p class="err">رقم الوصل ضروري</p>';return;}if(a>users[cur].balance){m.innerHTML='<p class="err">الرصيد ما كافيش</p>';return;}users[cur].balance-=a;deposits.push({phone:cur,amt:-a,ref:r,status:'withdraw-pending'});save();refresh();m.innerHTML='<p class="ok">تصيفط طلب السحب.</p>';}
-function sendKyc(){let n=document.getElementById('kycName').value.trim(),c=document.getElementById('kycCin').value.trim();let m=document.getElementById('kycMsg');if(!n||!c){m.innerHTML='<p class="err">عمر الاسم ورقم البطاقة</p>';return;}kycs.push({phone:cur,name:n,cin:c,status:'pending'});save();m.innerHTML='<p class="ok">تصيفط KYC. تسنى المراجعة.</p>';}
-function adminLogin(){let p=document.getElementById('adminPass').value;if(['admin123','2026','OUSSAMA2026','V35','ADMIN35','V38'].includes(p)){document.getElementById('adminLogin').classList.add('hide');document.getElementById('adminPanel').classList.remove('hide');renderAdmin();}else alert('الكود غالط');}
-function renderAdmin(){document.getElementById('adminDeps').innerHTML=deposits.map((d,i)=>`<div class="row"><span>${d.phone} - ${d.amt} - ${d.ref} - ${d.status}</span><button onclick="approveDep(${i})">قبول</button> <button onclick="rejectDep(${i})">رفض</button></div>`).join('')||'ماكاين والو';document.getElementById('adminUsers').innerHTML=Object.keys(users).map(p=>`<div class="row"><span>${p} - رصيد ${users[p].balance.toFixed(2)} - بونيس ${users[p].bonus.toFixed(2)}</span></div>`).join('');document.getElementById('adminKyc').innerHTML=kycs.map((k,i)=>`<div class="row"><span>${k.phone} - ${k.name} - ${k.cin} - ${k.status}</span><button onclick="approveKyc(${i})">قبول</button></div>`).join('')||'ماكاين والو';}
-function approveDep(i){let d=deposits[i];if(d.status!=='pending'&&d.status!=='withdraw-pending')return;if(d.status==='pending'){let u=users[d.phone];u.balance+=d.amt;if(u.firstDep){u.bonus+=d.amt*0.5;u.firstDep=false;}d.status='approved';}else{d.status='withdraw-approved';}save();refresh();alert('تم القبول');}
-function rejectDep(i){deposits[i].status='rejected';if(deposits[i].amt<0)users[deposits[i].phone].balance-=deposits[i].amt;save();refresh();}
-function approveKyc(i){kycs[i].status='approved';save();renderAdmin();}
-let names=['Salma','Omar','Imane','Nada','Youssef','Aya','Karim','Sara'];
-function fakeLive(){let h='';for(let i=0;i<6;i++){let n=names[Math.floor(Math.random()*names.length)],amt=Math.floor(Math.random()*200)+20,crash=(Math.random()*8+1.2).toFixed(2),robot=Math.floor(Math.random()*1000)+1;let win=robot<=50;h+=`<div class="row"><span>***${n}</span><span>MAD ${amt}</span><span class="${win?'win':'lose'}">${win?'✅ +':'❌ -'} x${crash}@ ${robot}</span></div>`;}document.getElementById('liveBets').innerHTML=h;}
-fakeLive();setInterval(fakeLive,8000);
-let flying=false,crashPoint=2;
-function newRound(){let r=Math.random();if(r<0.001)crashPoint=150+Math.random()*850;else if(r<0.05)crashPoint=5+Math.random()*20;else crashPoint=1.1+Math.random()*5;curMult=1;crashed=false;flying=true;}
-newRound();
-setInterval(()=>{if(!flying){countdown--;document.getElementById('timer').textContent='الجولة الجاية ف '+countdown+' ثواني';if(countdown<=0){flying=true;curMult=1;}return;}curMult+=curMult*0.02+0.02;document.getElementById('mult').textContent='x'+curMult.toFixed(2);document.getElementById('cashLabel').textContent='x'+curMult.toFixed(2);let h=Math.min(160,(curMult/crashPoint)*160);document.getElementById('rocket').style.bottom=(18+h)+'px';if(curMult>=2&&myActive)cashout();if(curMult>=crashPoint){crashed=true;flying=false;countdown=10;document.getElementById('mult').textContent='💥 x'+curMult.toFixed(2);document.getElementById('timer').textContent='طاحت! الجولة الجاية ف 10 ثواني';if(myActive){myBets={1:0,2:0};myActive=false;}setTimeout(()=>{document.getElementById('rocket').style.bottom='18px';},500);}},200);
-</script>
-</body>
-</html>
+create table if not exists deposits (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references users(id) on delete cascade,
+  amount numeric(12,2) not null check (amount >= 50 and amount <= 5000),
+  method text not null,
+  receipt_ref text not null,
+  fee numeric(12,2) not null default 0,
+  status text not null default 'pending',
+  created_at timestamptz not null default now()
+);
+
+create table if not exists withdraws (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references users(id) on delete cascade,
+  amount numeric(12,2) not null check (amount >= 90),
+  receipt_ref text not null,
+  status text not null default 'pending',
+  created_at timestamptz not null default now()
+);
+
+create table if not exists bets (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references users(id) on delete cascade,
+  amount numeric(12,2) not null check (amount > 0),
+  wallet text not null check (wallet in ('real','bonus')),
+  crash_at numeric(10,2),
+  result text,
+  created_at timestamptz not null default now()
+);
+
+alter table users enable row level security;
+alter table deposits enable row level security;
+alter table withdraws enable row level security;
+alter table bets enable row level security;
+
+-- RLS allow-all: allow select/insert/update/delete for all roles in this template.
+create policy "allow-all users select" on users for select using (true);
+create policy "allow-all users insert" on users for insert with check (true);
+create policy "allow-all users update" on users for update using (true) with check (true);
+create policy "allow-all users delete" on users for delete using (true);
+
+create policy "allow-all deposits select" on deposits for select using (true);
+create policy "allow-all deposits insert" on deposits for insert with check (true);
+create policy "allow-all deposits update" on deposits for update using (true) with check (true);
+create policy "allow-all deposits delete" on deposits for delete using (true);
+
+create policy "allow-all withdraws select" on withdraws for select using (true);
+create policy "allow-all withdraws insert" on withdraws for insert with check (true);
+create policy "allow-all withdraws update" on withdraws for update using (true) with check (true);
+create policy "allow-all withdraws delete" on withdraws for delete using (true);
+
+create policy "allow-all bets select" on bets for select using (true);
+create policy "allow-all bets insert" on bets for insert with check (true);
+create policy "allow-all bets update" on bets for update using (true) with check (true);
+create policy "allow-all bets delete" on bets for delete using (true);
+
+create index if not exists idx_deposits_user on deposits(user_id);
+create index if not exists idx_deposits_status on deposits(status);
+create index if not exists idx_withdraws_user on withdraws(user_id);
+create index if not exists idx_withdraws_status on withdraws(status);
+create index if not exists idx_bets_user on bets(user_id);
