@@ -2,78 +2,122 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>1GAMES - Aviator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>1GAMES — Aviator</title>
+<meta name="theme-color" content="#070a18">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#0b0e1a;color:#fff;padding-bottom:90px}
-.top{display:flex;justify-content:space-between;align-items:center;padding:12px;background:#11142a}
-.logo{font-weight:900;font-size:22px;color:#ffd700;cursor:pointer}
-.balance{background:#1c2140;padding:6px 12px;border-radius:20px;font-weight:800;font-size:14px}
-.balance small{display:block;font-size:10px;color:#aaa;font-weight:400}
-.bonus{background:#1c2140;padding:6px 12px;border-radius:20px;font-weight:800;font-size:14px;color:#ffd700}
-.page{display:none;padding:14px}.page.active{display:block}
-.card{background:#151936;border-radius:16px;padding:14px;margin-bottom:12px}
-.aviator{height:240px;background:#0b0e1a;border:1px solid #222;border-radius:16px;position:relative;overflow:hidden;text-align:center}
-.mult{font-size:52px;font-weight:900;color:#ff2d55;margin-top:32px}
-.plane{font-size:32px;position:absolute;left:12%;bottom:35%}
+:root{--bg:#070a18;--card:#121531;--card2:#1a1f45;--line:#23285a;--gold:#ffd700;--gold2:#ff8c00;--green:#22c55e;--red:#ff2d55;--muted:#9aa0c8}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+body{background:var(--bg);color:#fff;padding-bottom:110px}
+.top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:rgba(7,10,24,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{font-weight:900;font-size:25px;letter-spacing:1px;background:linear-gradient(90deg,#fff2a8,#ffd700,#ff8c00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer}
+.logo small{display:block;font-size:9px;letter-spacing:3px;color:var(--muted);-webkit-text-fill-color:var(--muted)}
+.top-right{display:flex;gap:6px}
+.pill{background:var(--card2);border:1px solid var(--line);padding:5px 11px;border-radius:20px;font-weight:800;font-size:13px;min-width:92px;text-align:center}
+.pill small{display:block;font-size:9px;color:var(--muted);letter-spacing:1px}
+.pill.gold{color:var(--gold)}
+.page{display:none;padding:14px;max-width:520px;margin:0 auto}.page.active{display:block}
+.card{background:linear-gradient(180deg,#181c42,#121531);border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:12px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.aviator{height:300px;background:radial-gradient(ellipse at 75% 10%,#2e1a5e 0%,#121531 55%,#070a18 100%);border:1px solid var(--line);border-radius:20px;position:relative;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.mult{position:relative;z-index:2;text-align:center;font-size:64px;font-weight:900;margin-top:28px;text-shadow:0 0 32px rgba(255,45,85,.5);letter-spacing:-1px}
+.timer{position:relative;z-index:2;text-align:center;font-size:11px;color:var(--muted);letter-spacing:1.2px;padding-top:12px}
+.status{position:absolute;bottom:12px;left:0;right:0;z-index:2;text-align:center;font-weight:800;color:var(--gold);font-size:13px}
+.history{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.history span{font-size:11px;font-weight:800;padding:5px 9px;border-radius:20px;background:var(--card2);border:1px solid var(--line)}
+.hg{color:var(--green)}.hr{color:var(--red)}.hy{color:var(--gold)}
 .row{display:flex;gap:10px}
-.betbox{flex:1;background:#1c2140;border-radius:14px;padding:10px}
-.betbox input{width:100%;padding:10px;border-radius:10px;border:0;background:#0b0e1a;color:#fff;text-align:center;font-weight:800;font-size:18px;margin:8px 0}
-.chips{display:flex;gap:6px}.chips button{flex:1;padding:7px;background:#2a2f55;border:0;color:#fff;border-radius:8px}
-.btn{width:100%;padding:13px;border:0;border-radius:12px;font-weight:900;font-size:16px;margin-top:8px;cursor:pointer}
-.green{background:#22c55e;color:#fff}.red{background:#ef4444;color:#fff}.gold{background:#ffd700;color:#000}
-input,select{width:100%;padding:12px;border-radius:10px;border:0;background:#1c2140;color:#fff;margin:8px 0}
-label{font-size:13px;color:#ccc}
-.nav{position:fixed;bottom:12px;left:12px;right:12px;background:#1c2140;border-radius:999px;display:flex;padding:6px;gap:4px}
-.nav button{flex:1;padding:10px;border:0;border-radius:999px;background:transparent;color:#ccc;font-weight:700}
-.nav button.active{background:#ffd700;color:#000}
-.live div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #222;font-size:13px}
+.betbox{flex:1;background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:11px}
+.betbox input{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:#070a18;color:#fff;text-align:center;font-weight:900;font-size:20px;margin:8px 0;outline:none}
+.betbox input:focus{border-color:var(--gold)}
+.chips{display:flex;gap:6px}.chips button{flex:1;padding:8px;background:#252a55;border:1px solid #343a6e;color:#fff;border-radius:9px;font-weight:800}
+.btn{width:100%;padding:14px;border:0;border-radius:14px;font-weight:900;font-size:15px;margin-top:8px;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.green{background:linear-gradient(180deg,#2ee66a,#16a34a);color:#fff}.red{background:linear-gradient(180deg,#ff5a6e,#e11d48);color:#fff}.gold{background:linear-gradient(90deg,#ffe27a,#ffd700,#ff8c00);color:#000}.dark{background:#252a55;color:#fff}
+input,select{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:#0e1130;color:#fff;margin:8px 0;outline:none;font-size:14px}
+label{font-size:12px;color:#aab0d8;font-weight:700}
+.muted{font-size:12px;color:var(--muted);line-height:1.6}
+.nav{position:fixed;bottom:12px;left:12px;right:12px;max-width:520px;margin:0 auto;background:rgba(18,21,49,.96);border:1px solid var(--line);border-radius:999px;display:flex;padding:6px;gap:4px;z-index:30;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.nav button{flex:1;padding:11px 2px;border:0;border-radius:999px;background:transparent;color:#aab0d8;font-weight:800;font-size:12px}
+.nav button.active{background:linear-gradient(90deg,#ffd700,#ff8c00);color:#000}
+.live div{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#ffd700,#ff8c00);display:inline-flex;align-items:center;justify-content:center;font-weight:900;color:#000;margin-right:8px}
+.tabs{display:flex;gap:6px;margin:10px 0}.tabs button{flex:1;padding:9px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:#fff;font-weight:700}
+.tabs button.active{background:var(--gold);color:#000}
+.kpi{display:flex;gap:8px}.kpi div{flex:1;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:11px;text-align:center}.kpi b{font-size:17px}.kpi small{color:var(--muted);font-size:10px;display:block}
+.progress{height:9px;background:#0e1130;border-radius:99px;overflow:hidden;margin:8px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,#ffd700,#ff8c00)}
+.pay{display:flex;gap:8px}.pay div{flex:1;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;font-weight:800;font-size:12px}
+.pay small{display:block;color:var(--muted);font-size:10px;font-weight:600;margin-top:3px}
+.badge{display:inline-block;padding:4px 9px;border-radius:999px;font-size:10px;font-weight:900;background:#252a55}
 </style>
 </head>
 <body>
-<div class="top"><div class="logo" id="logo">1GAMES</div><div style="display:flex;gap:6px"><div class="balance"><small>Balance</small><span id="bal">0.00 MAD</span></div><div class="bonus"><small>Bonus</small><span id="bonusBal">0.00 MAD</span></div></div></div>
+<div class="top"><div class="logo" id="logo">1GAMES<small>AVIATOR • MOROCCO</small></div><div class="top-right"><div class="pill"><small>BALANCE</small><span id="bal">0.00 MAD</span></div><div class="pill gold"><small>BONUS 🔒</small><span id="bonusBal">0.00 MAD</span></div></div></div>
 
 <div id="p-aviator" class="page active">
-<div class="card aviator"><div style="font-size:11px;color:#aaa;padding-top:10px">ROUND - <span id="timer">10</span>s</div><div class="mult" id="mult">1.00x</div><div class="plane" id="plane">✈️</div><div id="status" style="color:#ffd700;font-weight:800">Place your bet</div></div>
+<div class="history" id="history"></div>
+<div class="card aviator"><div class="timer">ROUND • <span id="timer">10</span>s • <span id="online">324</span> ONLINE • <span style="color:#22c55e">● LIVE</span></div><div class="mult" id="mult">1.00x</div><canvas id="cv"></canvas><div class="status" id="status">Place your bet — Good luck</div></div>
 <div class="row">
-<div class="betbox"><b>BET 1</b><input id="a1" value="10"><div class="chips"><button onclick="setAmt('a1',1)">1</button><button onclick="setAmt('a1',2)">2</button><button onclick="setAmt('a1',5)">5</button><button onclick="setAmt('a1',10)">10</button></div><button class="btn green" onclick="placeBet(1)">Bet</button><button class="btn red" onclick="cashOut(1)">Cash Out</button><label>Auto cash out</label><input id="auto1" value="2.00"></div>
-<div class="betbox"><b>BET 2</b><input id="a2" value="10"><div class="chips"><button onclick="setAmt('a2',1)">1</button><button onclick="setAmt('a2',2)">2</button><button onclick="setAmt('a2',5)">5</button><button onclick="setAmt('a2',10)">10</button></div><button class="btn green" onclick="placeBet(2)">Bet</button><button class="btn red" onclick="cashOut(2)">Cash Out</button><label>Auto cash out</label><input id="auto2" value="2.00"></div>
+<div class="betbox"><b>BET 1</b><input id="a1" value="10" type="number"><div class="chips"><button onclick="setAmt('a1',1)">1</button><button onclick="setAmt('a1',2)">2</button><button onclick="setAmt('a1',5)">5</button><button onclick="setAmt('a1',10)">10</button></div><button class="btn green" onclick="placeBet(1)">Bet</button><button class="btn red" onclick="cashOut(1)">Cash Out</button><label>Auto cash out at</label><input id="auto1" value="2.00"><label><input type="checkbox" id="autoBet1" style="width:auto"> Auto Bet</label></div>
+<div class="betbox"><b>BET 2</b><input id="a2" value="10" type="number"><div class="chips"><button onclick="setAmt('a2',1)">1</button><button onclick="setAmt('a2',2)">2</button><button onclick="setAmt('a2',5)">5</button><button onclick="setAmt('a2',10)">10</button></div><button class="btn green" onclick="placeBet(2)">Bet</button><button class="btn red" onclick="cashOut(2)">Cash Out</button><label>Auto cash out at</label><input id="auto2" value="2.00"><label><input type="checkbox" id="autoBet2" style="width:auto"> Auto Bet</label></div>
 </div>
-<div class="card"><b>LIVE BETS</b><div><button onclick="filterLive('all')">All</button> <button onclick="filterLive('win')">Winners</button> <button onclick="filterLive('lose')">Losers</button></div><div class="live" id="live"></div></div>
+<div class="card"><div style="display:flex;justify-content:space-between"><b>LIVE BETS</b><span class="badge" style="color:#22c55e">● LIVE</span></div><div class="tabs"><button class="active" onclick="filterLive('all',this)">All</button><button onclick="filterLive('win',this)">Winners</button><button onclick="filterLive('lose',this)">Losers</button></div><div class="live" id="live"></div></div>
 </div>
 
-<div id="p-deposit" class="page"><div class="card"><h3>Deposit</h3><p>50 - 5000 MAD - 0% fee</p><label>Method</label><select id="depMethod"><option>Cash Plus - 0762605846</option><option>Attijariwafa - RIB 007330001272330040118055 - OUSSAMA JDAA</option><option>【entity-PayPal¦canonical_name=PayPal】 - oussamsjdaa@gmail.com</option></select><label>Amount MAD</label><input id="depAmt" type="number" placeholder="50 - 5000"><label>Receipt photo mandatory</label><input type="file" accept="image/*"><button class="btn gold" onclick="sendDeposit()">Send Deposit Request</button><p style="font-size:12px;color:#aaa;margin-top:8px">Account: 898788347<br>Cash Plus only: 0762605846<br>Attijariwafa only: 007330001272330040118055 - OUSSAMA JDAA<br>【entity-PayPal¦canonical_name=PayPal】 only: oussamsjdaa@gmail.com</p></div></div>
+<div id="p-deposit" class="page">
+<div class="card"><h3>Deposit</h3><p class="muted">50 — 5000 MAD • 0% fee • Receipt mandatory • First deposit +50% bonus locked</p><div class="pay"><div>Cash Plus<small>0762605846</small></div><div>Attijariwafa<small>RIB • OUSSAMA JDAA</small></div><div> 【entity-PayPal¦canonical_name=PayPal】<small>oussamsjdaa@gmail.com</small></div></div><label>Method</label><select id="depMethod"><option>Cash Plus — 0762605846</option><option>Attijariwafa — 007330001272330040118055 — OUSSAMA JDAA</option><option> 【entity-PayPal¦canonical_name=PayPal】 — oussamsjdaa@gmail.com</option></select><label>Amount MAD</label><input id="depAmt" type="number" placeholder="50 - 5000"><label>Receipt photo — mandatory</label><input type="file" accept="image/*"><button class="btn gold" onclick="sendDeposit()">Send Deposit Request</button><p class="muted" style="margin-top:10px">Account: <b style="color:#fff">898788347</b></p></div>
+<div class="card"><b>My Deposits</b><div id="myDeposits" class="muted">No deposits yet</div></div>
+</div>
 
-<div id="p-withdraw" class="page"><div class="card"><h3>Withdraw</h3><p>From 90 MAD</p><label>Amount MAD</label><input id="wdAmt" type="number" placeholder="Min 90"><label>Receipt mandatory</label><input type="file" accept="image/*"><p style="font-size:12px;color:#aaa">KYC required above 500 MAD</p><button class="btn gold" onclick="sendWithdraw()">Request Withdrawal</button></div></div>
+<div id="p-withdraw" class="page">
+<div class="card"><h3>Withdraw</h3><p class="muted">From 90 MAD • Receipt mandatory • KYC required above 500 MAD</p><label>Amount MAD</label><input id="wdAmt" type="number" placeholder="Min 90"><label>Method</label><select id="wdMethod"><option>Cash Plus — 0762605846</option><option>Attijariwafa</option><option> 【entity-PayPal¦canonical_name=PayPal】</option></select><label>Receipt — mandatory</label><input type="file" accept="image/*"><button class="btn gold" onclick="sendWithdraw()">Request Withdrawal</button></div>
+<div class="card"><b>Bonus — Locked</b><p class="muted">Separate balance. Not withdrawable. Unlock after 10x wagering or by admin.</p><div class="progress"><i id="wagerBar" style="width:0%"></i></div><p class="muted">Wagering: <span id="wagerTxt">0 / 0 MAD</span></p></div>
+<div class="card"><b>My Withdrawals</b><div id="myWithdraws" class="muted">No withdrawals yet</div></div>
+</div>
 
-<div id="p-login" class="page"><div class="card"><h3>Login</h3><label>Phone</label><input id="phone" placeholder="06XXXXXXXX"><label>Password</label><input id="pass" type="password" placeholder="6+ characters"><button class="btn gold" onclick="doLogin()">Login</button><p id="loginMsg" style="color:#ff6b6b;font-size:13px;margin-top:8px"></p><button class="btn" style="background:#2a2f55;color:#fff" onclick="doRegister()">Create Account</button><p id="regMsg" style="font-size:13px;color:#aaa;margin-top:8px"></p></div></div>
+<div id="p-login" class="page">
+<div class="card"><h3>Welcome to 1GAMES</h3><p class="muted">Phone 10 digits starting 06 / 07 / 05 • Password 6+ chars • Balance starts 0.00 MAD</p><label>Phone</label><input id="phone" placeholder="06XXXXXXXX" inputmode="numeric"><label>Password</label><input id="pass" type="password" placeholder="6+ characters"><button class="btn gold" onclick="doLogin()">Login</button><p id="loginMsg" style="color:#ff6b6b;font-size:13px;margin-top:8px"></p><button class="btn dark" onclick="doRegister()">Create Account</button><p id="regMsg" style="font-size:13px;color:#aaa;margin-top:8px"></p></div>
+<div class="card"><b>Why 1GAMES?</b><p class="muted">Fast Aviator • Cash Plus / Attijariwafa / 【entity-PayPal¦canonical_name=PayPal】 • Support 0762605846 • Bonus +50% first deposit</p></div>
+</div>
 
-<div id="p-support" class="page"><div class="card"><h3>Customer Service</h3><p>WhatsApp Morocco: 0762605846<br>WhatsApp: +49 1573 3564425</p><button class="btn green" onclick="window.open('https://wa.me/212762605846')">WhatsApp Morocco</button><button class="btn green" onclick="window.open('https://wa.me/4915733564425')">WhatsApp International</button></div><div class="card"><h3>KYC</h3><label>ID Front</label><input type="file"><label>ID Back</label><input type="file"><label>Selfie</label><input type="file"><button class="btn gold" onclick="alert('KYC sent - Pending Review')">Submit KYC</button></div></div>
+<div id="p-support" class="page">
+<div class="card"><h3>Customer Service</h3><p class="muted">Fast reply on WhatsApp</p><p style="margin:10px 0">🇲🇦 Morocco: <b>0762605846</b><br>🌍 International: <b>+49 1573 3564425</b></p><button class="btn green" onclick="window.open('https://wa.me/212762605846')">WhatsApp Morocco</button><button class="btn dark" onclick="window.open('https://wa.me/4915733564425')">WhatsApp International</button></div>
+<div class="card"><h3>KYC Verification</h3><p class="muted">Required before withdrawal above 500 MAD</p><label>ID Front</label><input type="file" accept="image/*"><label>ID Back</label><input type="file" accept="image/*"><label>Selfie with ID</label><input type="file" accept="image/*"><button class="btn gold" onclick="alert('KYC sent - Pending Review')">Submit KYC</button></div>
+</div>
 
-<div id="p-admin" class="page"><div class="card"><h3>Admin</h3><div id="adminData"></div><button class="btn" style="background:#2a2f55;color:#fff" onclick="show('aviator',document.querySelector('.nav button'))">Back</button></div></div>
+<div id="p-admin" class="page"><div class="card"><h3>Admin Panel</h3><div class="kpi"><div><b id="aPlayers">0</b><small>Players</small></div><div><b id="aDeposits">0</b><small>Deposits</small></div><div><b id="aWithdraws">0</b><small>Withdrawals</small></div></div><div id="adminData" style="font-size:13px;line-height:1.7;margin-top:10px"></div><label>Unlock bonus — phone</label><input id="unlockPhone" placeholder="06XXXXXXXX"><button class="btn gold" onclick="unlockBonus()">Unlock Bonus</button><button class="btn dark" onclick="show('aviator',document.querySelector('.nav button'))">Back to Game</button></div></div>
 
-<nav class="nav"><button class="active" onclick="show('aviator',this)">Aviator</button><button onclick="show('deposit',this)">Deposit</button><button onclick="show('withdraw',this)">Withdraw</button><button onclick="show('login',this)">Login</button><button onclick="show('support',this)">Support</button></nav>
+<nav class="nav"><button class="active" onclick="show('aviator',this)">✈️ Aviator</button><button onclick="show('deposit',this)">💰 Deposit</button><button onclick="show('withdraw',this)">🏧 Withdraw</button><button onclick="show('login',this)">👤 Login</button><button onclick="show('support',this)">💬 Support</button></nav>
 
 <script>
-let bal=0,bonus=0,mult=1,flying=false,crash=0,bets={1:null,2:null},clicks=0,currentUser=null,users=JSON.parse(localStorage.getItem('users')||'{}'),deposits=JSON.parse(localStorage.getItem('deposits')||'[]'),withdraws=JSON.parse(localStorage.getItem('withdraws')||'[]'),liveFilter='all';
-const names=["Youssef","Salma","Omar","Aya","Mehdi","Imane","Karim","Fatima Zahra","Anas","Nour","Hamza","Sara","Adam","Khadija","Reda","Meryem"];
-function show(p,btn){document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));document.getElementById('p-'+p).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active')}
+let bal=0,bonus=0,wagered=0,wagerNeed=0,mult=1,flying=false,crash=0,bets={1:null,2:null},clicks=0,currentUser=null,liveFilter='all';
+let users=JSON.parse(localStorage.getItem('1g_users')||'{}');
+let deposits=JSON.parse(localStorage.getItem('1g_deposits')||'[]');
+let withdraws=JSON.parse(localStorage.getItem('1g_withdraws')||'[]');
+let hist=JSON.parse(localStorage.getItem('1g_hist')||'[2.14,1.02,8.45,1.32,3.10,1.00,12.40,2.00,1.45,4.20]');
+const names=["Youssef","Salma","Omar","Aya","Mehdi","Imane","Karim","Fatima Zahra","Anas","Nour","Hamza","Sara","Adam","Khadija","Reda","Meryem","Oussama","Hajar","Bilal","Chaimae"];
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+function resize(){cv.width=cv.offsetWidth*2;cv.height=cv.offsetHeight*2}resize();window.addEventListener('resize',resize);
+function drawCurve(p){ctx.clearRect(0,0,cv.width,cv.height);ctx.beginPath();ctx.strokeStyle='rgba(255,215,0,.85)';ctx.lineWidth=3;ctx.setLineDash([10,8]);ctx.moveTo(0,cv.height*0.88);ctx.quadraticCurveTo(cv.width*0.35,cv.height*(0.88-p*0.18),cv.width*p*0.9,cv.height*(0.88-p*0.72));ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.fillStyle='#ffd700';ctx.arc(cv.width*p*0.9,cv.height*(0.88-p*0.72),10,0,Math.PI*2);ctx.fill();ctx.font='bold 26px Arial';ctx.fillText('✈',cv.width*p*0.9-13,cv.height*(0.88-p*0.72)+9)}
+function show(p,btn){document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));document.getElementById('p-'+p).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo(0,0)}
 function setAmt(id,v){document.getElementById(id).value=v}
 function validPhone(p){return /^(06|07|05)[0-9]{8}$/.test(p)}
-function doLogin(){let ph=document.getElementById('phone').value.trim(),pw=document.getElementById('pass').value;if(!validPhone(ph)){document.getElementById('loginMsg').textContent='Phone must be 10 digits starting 06 / 07 / 05';return}if(pw.length<6){document.getElementById('loginMsg').textContent='Password must be 6+ characters';return}if(!users[ph]){document.getElementById('loginMsg').textContent='Account does not exist';return}if(users[ph].pass!==pw){document.getElementById('loginMsg').textContent='Wrong password';return}currentUser=ph;bal=users[ph].bal||0;bonus=users[ph].bonus||0;updateBal();document.getElementById('loginMsg').textContent='Logged in';show('aviator',document.querySelector('.nav button'))}
-function doRegister(){let ph=document.getElementById('phone').value.trim(),pw=document.getElementById('pass').value;if(!validPhone(ph)){document.getElementById('regMsg').textContent='Phone must be 10 digits starting 06 / 07 / 05';return}if(pw.length<6){document.getElementById('regMsg').textContent='Password must be 6+ characters';return}if(users[ph]){document.getElementById('regMsg').textContent='Account already exists';return}users[ph]={pass:pw,bal:0,bonus:0};localStorage.setItem('users',JSON.stringify(users));document.getElementById('regMsg').textContent='Account created - Login now';}
-function updateBal(){document.getElementById('bal').textContent=bal.toFixed(2)+' MAD';document.getElementById('bonusBal').textContent=bonus.toFixed(2)+' MAD';if(currentUser){users[currentUser].bal=bal;users[currentUser].bonus=bonus;localStorage.setItem('users',JSON.stringify(users))}}
-function placeBet(n){let amt=parseFloat(document.getElementById('a'+n).value);if(!amt||amt<1)return alert('Enter amount');if(bal<amt)return alert('No balance');bal-=amt;updateBal();bets[n]={amt:amt,active:true};document.getElementById('status').textContent='Bet '+n+' placed: '+amt+' MAD';}
-function cashOut(n){if(!bets[n]||!bets[n].active||!flying)return alert('No active bet');let win=bets[n].amt*mult;bal+=win;bets[n].active=false;updateBal();alert('Cashed out at '+mult.toFixed(2)+'x - Won '+win.toFixed(2)+' MAD');}
-function filterLive(f){liveFilter=f;renderLive()}
-function renderLive(){let h='';for(let i=0;i<8;i++){let nm=names[Math.floor(Math.random()*names.length)];let amt=[1,2,5,10,20,50][Math.floor(Math.random()*6)];let m=(Math.random()*5+1.1).toFixed(2);let w=Math.random()>0.5;if(liveFilter==='win'&&!w)continue;if(liveFilter==='lose'&&w)continue;h+='<div><span>'+nm+'</span><span>'+amt+' MAD @ '+m+'x</span><span style="color:'+(w?'#22c55e':'#ef4444')+'">'+(w?'WIN':'LOSS')+'</span></div>'}document.getElementById('live').innerHTML=h}
-renderLive();setInterval(renderLive,8000);
-function sendDeposit(){let amt=parseFloat(document.getElementById('depAmt').value);if(!amt||amt<50||amt>5000)return alert('Deposit 50 - 5000 MAD');deposits.push({phone:currentUser||document.getElementById('phone').value,method:document.getElementById('depMethod').value,amt:amt,status:'pending'});localStorage.setItem('deposits',JSON.stringify(deposits));alert('Deposit request sent - Pending Review');}
-function sendWithdraw(){let amt=parseFloat(document.getElementById('wdAmt').value);if(!amt||amt<90)return alert('Withdrawal from 90 MAD');if(amt>bal)return alert('No balance');if(amt>500)return alert('KYC required above 500 MAD - Submit KYC first');withdraws.push({phone:currentUser,amt:amt,status:'pending'});localStorage.setItem('withdraws',JSON.stringify(withdraws));alert('Withdrawal request sent - Pending Review');}
-function newRound(){let r=Math.random()*1000;if(r<1)crash=150+Math.random()*850;else if(r<50)crash=2+Math.random()*8;else crash=1+Math.random()*1.5;mult=1;flying=true;document.getElementById('status').textContent='Flying...';let t=setInterval(()=>{mult+=0.07+mult*0.02;document.getElementById('mult').textContent=mult.toFixed(2)+'x';document.getElementById('mult').style.color=mult>=2?'#22c55e':'#ff2d55';let p=document.getElementById('plane');p.style.left=(12+mult*3)+'%';p.style.bottom=(35+mult*4)+'%';[1,2].forEach(n=>{let auto=parseFloat(document.getElementById('auto'+n).value);if(bets[n]&&bets[n].active&&mult>=auto){cashOut(n)}});if(mult>=crash){clearInterval(t);flying=false;document.getElementById('status').textContent='Flew Away @ '+crash.toFixed(2)+'x';document.getElementById('mult').textContent=crash.toFixed(2)+'x';[1,2].forEach(n=>{if(bets[n])bets[n].active=false});setTimeout(newRound,3000)}},100);let c=10;let ct=setInterval(()=>{document.getElementById('timer').textContent=c;c--;if(c<0)clearInterval(ct)},1000)}
-document.getElementById('logo').addEventListener('click',()=>{clicks++;if(clicks>=5){let u=prompt('Admin user');let p=prompt('Admin password');if(u==='admin'&&(p==='admin123'||p==='2026'||p==='OUSSAMA2026'||p==='V35'||p==='ADMIN35'||p==='V38')){let html='<b>Players:</b> '+Object.keys(users).length+'<br><b>Deposits:</b> '+deposits.length+'<br><b>Withdrawals:</b> '+withdraws.length+'<br><br>';deposits.forEach((d,i)=>{html+='Deposit '+i+' - '+d.phone+' - '+d.amt+' MAD - '+d.status+'<br>'});withdraws.forEach((w,i)=>{html+='Withdraw '+i+' - '+w.phone+' - '+w.amt+' MAD - '+w.status+'<br>'});document.getElementById('adminData').innerHTML=html;show('admin',null)}else alert('Wrong admin');clicks=0}});
-newRound();
+function save(){localStorage.setItem('1g_users',JSON.stringify(users));localStorage.setItem('1g_deposits',JSON.stringify(deposits));localStorage.setItem('1g_withdraws',JSON.stringify(withdraws));localStorage.setItem('1g_hist',JSON.stringify(hist))}
+function updateBal(){document.getElementById('bal').textContent=bal.toFixed(2)+' MAD';document.getElementById('bonusBal').textContent=bonus.toFixed(2)+' MAD';document.getElementById('wagerTxt').textContent=wagered.toFixed(0)+' / '+wagerNeed.toFixed(0)+' MAD';document.getElementById('wagerBar').style.width=(wagerNeed?Math.min(100,wagered/wagerNeed*100):0)+'%';if(currentUser){users[currentUser].bal=bal;users[currentUser].bonus=bonus;users[currentUser].wagered=wagered;users[currentUser].wagerNeed=wagerNeed;save()}renderMy()}
+function renderMy(){document.getElementById('myDeposits').innerHTML=deposits.filter(d=>d.phone===currentUser).length?deposits.filter(d=>d.phone===currentUser).map(d=>d.amt+' MAD — '+d.method+' — '+d.status).join('<br>'):'No deposits yet';document.getElementById('myWithdraws').innerHTML=withdraws.filter(w=>w.phone===currentUser).length?withdraws.filter(w=>w.phone===currentUser).map(w=>w.amt+' MAD — '+w.status).join('<br>'):'No withdrawals yet'}
+function doLogin(){let ph=document.getElementById('phone').value.trim(),pw=document.getElementById('pass').value;if(!validPhone(ph)){document.getElementById('loginMsg').textContent='Phone must be 10 digits starting 06 / 07 / 05';return}if(pw.length<6){document.getElementById('loginMsg').textContent='Password must be 6+ characters';return}if(!users[ph]){document.getElementById('loginMsg').textContent='Account does not exist';return}if(users[ph].pass!==pw){document.getElementById('loginMsg').textContent='Wrong password';return}if(users[ph].banned){document.getElementById('loginMsg').textContent='Account banned - Contact support';return}currentUser=ph;bal=users[ph].bal||0;bonus=users[ph].bonus||0;wagered=users[ph].wagered||0;wagerNeed=users[ph].wagerNeed||0;updateBal();document.getElementById('loginMsg').textContent='Logged in - Welcome';show('aviator',document.querySelector('.nav button'))}
+function doRegister(){let ph=document.getElementById('phone').value.trim(),pw=document.getElementById('pass').value;if(!validPhone(ph)){document.getElementById('regMsg').textContent='Phone must be 10 digits starting 06 / 07 / 05';return}if(pw.length<6){document.getElementById('regMsg').textContent='Password must be 6+ characters';return}if(users[ph]){document.getElementById('regMsg').textContent='Account already exists - Login';return}users[ph]={pass:pw,bal:0,bonus:0,wagered:0,wagerNeed:0,firstDeposit:true};save();document.getElementById('regMsg').textContent='Account created - Login now';}
+function placeBet(n){let amt=parseFloat(document.getElementById('a'+n).value);if(!amt||amt<1)return alert('Enter amount');if(!currentUser)return alert('Login first');if(bal<amt)return alert('No balance - Deposit first');bal-=amt;wagered+=amt;updateBal();bets[n]={amt:amt,active:true};document.getElementById('status').textContent='Bet '+n+' placed: '+amt+' MAD';}
+function cashOut(n){if(!bets[n]||!bets[n].active||!flying)return alert('No active bet');let win=bets[n].amt*mult;bal+=win;bets[n].active=false;updateBal();document.getElementById('status').textContent='Cashed out '+n+' at '+mult.toFixed(2)+'x — +'+win.toFixed(2)+' MAD';}
+function filterLive(f,btn){liveFilter=f;document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');renderLive()}
+function renderLive(){let h='';for(let i=0;i<8;i++){let nm=names[Math.floor(Math.random()*names.length)];let amt=[1,2,5,10,20,50,100][Math.floor(Math.random()*7)];let m=(Math.random()*6+1.1).toFixed(2);let w=Math.random()>0.5;if(liveFilter==='win'&&!w)continue;if(liveFilter==='lose'&&w)continue;h+='<div><span><span class="avatar">'+nm[0]+'</span>'+nm+'</span><span>'+amt+' MAD @ '+m+'x</span><span style="color:'+(w?'#22c55e':'#ff4d6d')+';font-weight:800">'+(w?'WIN +'+(amt*parseFloat(m)).toFixed(0):'LOSS')+'</span></div>'}document.getElementById('live').innerHTML=h}
+function renderHist(){document.getElementById('history').innerHTML=hist.slice(-12).map(v=>'<span class="'+(v>=10?'hy':v>=2?'hg':'hr')+'">'+v.toFixed(2)+'x</span>').join('')}
+function sendDeposit(){let amt=parseFloat(document.getElementById('depAmt').value);if(!amt||amt<50||amt>5000)return alert('Deposit 50 - 5000 MAD');if(!currentUser)return alert('Login first');let isFirst=users[currentUser].firstDeposit;deposits.push({phone:currentUser,method:document.getElementById('depMethod').value,amt:amt,status:'pending',first:isFirst});save();if(isFirst){users[currentUser].firstDeposit=false;bonus+=amt*0.5;wagerNeed+=amt*10;updateBal()}alert('Deposit sent - Pending Review. First deposit bonus +50% locked.');renderMy()}
+function sendWithdraw(){let amt=parseFloat(document.getElementById('wdAmt').value);if(!amt||amt<90)return alert('Withdrawal from 90 MAD');if(!currentUser)return alert('Login first');if(amt>bal)return alert('No balance');if(amt>500)return alert('KYC required above 500 MAD - Submit KYC first');bal-=amt;updateBal();withdraws.push({phone:currentUser,amt:amt,method:document.getElementById('wdMethod').value,status:'pending'});save();alert('Withdrawal sent - Pending Review');renderMy()}
+function unlockBonus(){let ph=document.getElementById('unlockPhone').value.trim();if(!users[ph])return alert('No player');bal+=users[ph].bonus;users[ph].bonus=0;users[ph].wagerNeed=0;users[ph].wagered=0;if(ph===currentUser){bonus=0;wagerNeed=0;wagered=0;updateBal()}save();alert('Bonus unlocked for '+ph)}
+function newRound(){let r=Math.random()*1000;if(r<1)crash=150+Math.random()*850;else if(r<50)crash=2+Math.random()*8;else crash=1+Math.random()*1.5;mult=1;flying=true;document.getElementById('status').textContent='Flying...';document.getElementById('online').textContent=280+Math.floor(Math.random()*90);[1,2].forEach(n=>{if(document.getElementById('autoBet'+n).checked&&currentUser)placeBet(n)});let t=setInterval(()=>{mult+=0.06+mult*0.025;document.getElementById('mult').textContent=mult.toFixed(2)+'x';document.getElementById('mult').style.color=mult>=10?'#ffd700':mult>=2?'#22c55e':'#ff2d55';drawCurve(Math.min(1,mult/20));[1,2].forEach(n=>{let auto=parseFloat(document.getElementById('auto'+n).value);if(bets[n]&&bets[n].active&&mult>=auto)cashOut(n)});if(mult>=crash){clearInterval(t);flying=false;document.getElementById('status').textContent='Flew Away @ '+crash.toFixed(2)+'x';document.getElementById('mult').textContent=crash.toFixed(2)+'x';hist.push(parseFloat(crash.toFixed(2)));if(hist.length>30)hist.shift();save();renderHist();[1,2].forEach(n=>{if(bets[n])bets[n].active=false});setTimeout(newRound,3000)}},100);let c=10;let ct=setInterval(()=>{document.getElementById('timer').textContent=c;c--;if(c<0)clearInterval(ct)},1000)}
+document.getElementById('logo').addEventListener('click',()=>{clicks++;if(clicks>=5){let u=prompt('Admin user');let p=prompt('Admin password');if(u==='admin'&&(p==='admin123'||p==='2026'||p==='OUSSAMA2026'||p==='V35'||p==='ADMIN35'||p==='V38')){document.getElementById('aPlayers').textContent=Object.keys(users).length;document.getElementById('aDeposits').textContent=deposits.length;document.getElementById('aWithdraws').textContent=withdraws.length;let html='';deposits.forEach((d,i)=>{html+='Deposit '+i+' — '+d.phone+' — '+d.amt+' MAD — '+d.status+' — '+d.method+'<br>'});withdraws.forEach((w,i)=>{html+='Withdraw '+i+' — '+w.phone+' — '+w.amt+' MAD — '+w.status+'<br>'});Object.keys(users).forEach(ph=>{html+='Player '+ph+' — Bal '+users[ph].bal+' — Bonus '+users[ph].bonus+'<br>'});document.getElementById('adminData').innerHTML=html||'No data yet';show('admin',null)}else alert('Wrong admin');clicks=0}});
+renderHist();renderLive();setInterval(renderLive,8000);updateBal();drawCurve(0);newRound();
 </script>
 </body>
 </html>
