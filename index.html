@@ -3,81 +3,93 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>1GAMES V153</title>
+<title>1GAMES V153 - Premium</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,Arial}
-body{background:#0b0e14;color:#fff;min-height:100vh}
-header{position:sticky;top:0;z-index:50;background:#11141d;border-bottom:1px solid #222;display:flex;align-items:center;gap:10px;padding:10px 12px}
-.logo{font-size:28px;font-weight:900;color:#f5c518;background:none;border:0;cursor:pointer}
-.balance{margin-inline-start:auto;background:#1c2130;border:1px solid #333;border-radius:999px;padding:7px 12px;font-weight:800}
-.balance small{display:block;font-size:11px;color:#aaa}
-.topdep{background:#f5c518;border:0;border-radius:999px;padding:9px 14px;font-weight:900;cursor:pointer}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:50;background:#11141d;border-top:1px solid #222;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px}
-nav button{background:none;border:0;color:#aaa;padding:6px 2px;cursor:pointer;font-size:12px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial}
+body{background:#0A0E1A;color:#fff;min-height:100vh}
+/* HEADER PREMIUM */
+header{position:sticky;top:0;z-index:50;background:rgba(20,26,43,.92);backdrop-filter:blur(12px);border-bottom:1px solid #222;display:flex;align-items:center;gap:10px;padding:12px}
+.logo{font-size:30px;font-weight:900;background:linear-gradient(90deg,#FFD700,#FF8C00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;border:0;cursor:pointer;letter-spacing:1px}
+.balance{margin-inline-start:auto;background:#1C2130;border:1px solid #333;border-radius:999px;padding:7px 14px;font-weight:800;display:flex;align-items:center;gap:6px}
+.balance i{width:9px;height:9px;background:#22c55e;border-radius:50%;display:inline-block}
+.balance small{display:block;font-size:11px;color:#aaa;font-weight:400}
+.topdep{background:linear-gradient(90deg,#FFD700,#FF8C00);color:#111;border:0;border-radius:999px;padding:10px 16px;font-weight:900;cursor:pointer;box-shadow:0 6px 18px rgba(255,180,0,.35)}
+.topdep:active{transform:scale(.97)}
+/* NAV FLOATING PILL */
+nav{position:fixed;bottom:12px;left:12px;right:12px;z-index:50;background:#141A2B;border:1px solid #2A3348;border-radius:24px;display:grid;grid-template-columns:repeat(5,1fr);padding:6px;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+nav button{background:none;border:0;color:#8A93A6;padding:8px 2px;cursor:pointer;font-size:12px;border-radius:18px;transition:.2s}
 nav button b{display:block;font-size:20px}
-nav button.active{color:#f5c518}
-main{padding:12px 12px 92px;max-width:520px;margin:0 auto}
-.screen{display:none}.screen.active{display:block}
-.card{background:#151923;border:1px solid #262c3d;border-radius:18px;padding:16px;margin-bottom:12px}
-h2{color:#f5c518;font-size:22px;margin-bottom:8px}
-p.mut{color:#bbb;font-size:14px;line-height:1.7}
-label{display:block;color:#ccc;font-size:14px;margin:14px 0 6px}
-input,select{width:100%;background:#0b0e14;border:1px solid #333;border-radius:12px;color:#fff;padding:14px;font-size:16px}
-.btn{width:100%;background:#22c55e;border:0;color:#fff;border-radius:12px;padding:15px;font-size:19px;font-weight:900;cursor:pointer;margin-top:16px}
-.btn.gold{background:#f5c518;color:#111}.btn.dark{background:#222}
-.row{display:flex;gap:10px}.row>*{flex:1}
-.badge{background:#f5c518;color:#111;border-radius:999px;padding:8px 14px;font-weight:900;border:0;cursor:pointer}
-.badge.off{background:#222;color:#fff}
-.paybox{background:#0b0e14;border:1px solid #333;border-radius:14px;padding:12px;line-height:2;font-size:14px;word-break:break-all}
-.paybox b{color:#f5c518}
-.sky{position:relative;height:360px;border-radius:20px;overflow:hidden;background:linear-gradient(#6ec6ff,#bfe6ff 55%,#8fd07a 55%,#4caf50 56%)}
-.cloud{position:absolute;background:#fff;border-radius:999px}
-.cloud.c1{width:120px;height:28px;top:55px;left:30%}.cloud.c2{width:170px;height:36px;top:110px;left:52%}
-.mount{position:absolute;bottom:44px;width:0;height:0;border-left:110px solid transparent;border-right:110px solid transparent;border-bottom:150px solid #5a8a4a}
+nav button.active{background:linear-gradient(90deg,#FFD700,#FF8C00);color:#111;font-weight:900}
+main{padding:14px 14px 110px;max-width:520px;margin:0 auto}
+.screen{display:none;animation:fade .25s ease}.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.card{background:#141A2B;border:1px solid #262C3D;border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+h2{font-size:22px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+h2 span{width:38px;height:38px;border-radius:50%;background:linear-gradient(90deg,#FFD700,#FF8C00);color:#111;display:flex;align-items:center;justify-content:center;font-size:19px}
+p.mut{color:#B0B7C5;font-size:14px;line-height:1.7}
+label{display:block;color:#9AA3B2;font-size:12px;font-weight:700;margin:16px 0 6px;letter-spacing:.5px}
+input,select{width:100%;background:#0A0E1A;border:1px solid #2A3348;border-radius:14px;color:#fff;padding:14px;font-size:16px;outline:none}
+input:focus,select:focus{border-color:#FFD700;box-shadow:0 0 0 3px rgba(255,215,0,.15)}
+.btn{width:100%;background:linear-gradient(180deg,#22c55e,#15803d);border:0;color:#fff;border-radius:16px;padding:16px;font-size:19px;font-weight:900;cursor:pointer;margin-top:16px;box-shadow:0 8px 20px rgba(34,197,94,.35)}
+.btn:active{transform:scale(.97)}
+.btn.gold{background:linear-gradient(90deg,#FFD700,#FF8C00);color:#111;box-shadow:0 8px 20px rgba(255,180,0,.35)}
+.btn.dark{background:#22263A;box-shadow:none}
+.row{display:flex;gap:12px}.row>*{flex:1}
+.badge{background:linear-gradient(90deg,#FFD700,#FF8C00);color:#111;border-radius:999px;padding:9px 16px;font-weight:900;border:0;cursor:pointer}
+.badge.off{background:#22263A;color:#fff}
+.paybox{background:#0A0E1A;border:1px solid #2A3348;border-radius:14px;padding:14px;line-height:2.1;font-size:14px;word-break:break-all}
+.paybox b{color:#FFD700}
+/* AVIATOR PREMIUM */
+.sky{position:relative;height:370px;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#5AB0FF,#BFE6FF 55%,#8FD07A 55%,#4CAF50 56%);box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.cloud{position:absolute;background:#fff;border-radius:999px;box-shadow:0 4px 12px rgba(255,255,255,.6);animation:cloud 18s linear infinite}
+.cloud.c1{width:120px;height:28px;top:55px;left:30%}.cloud.c2{width:170px;height:36px;top:115px;left:52%;animation-duration:24s}
+@keyframes cloud{0%{transform:translateX(0)}50%{transform:translateX(-20px)}100%{transform:translateX(0)}}
+.mount{position:absolute;bottom:44px;width:0;height:0;border-left:110px solid transparent;border-right:110px solid transparent;border-bottom:150px solid #5A8A4A}
 .m1{left:8%}.m2{left:52%}
-#plane{position:absolute;left:10px;bottom:50px;font-size:42px;z-index:3}
-.mult{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font-size:64px;font-weight:900;color:#111;text-shadow:0 2px 0 #fff;z-index:2}
-.timer{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.65);border-radius:999px;padding:8px 12px;font-weight:900;z-index:4}
-.betbox{background:#151923;border:1px solid #262c3d;border-radius:18px;padding:12px}
+#plane{position:absolute;left:10px;bottom:50px;font-size:48px;z-index:3;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
+.mult{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font-size:68px;font-weight:900;color:#111;text-shadow:0 2px 0 #fff,0 0 20px rgba(255,255,255,.8);z-index:2}
+.timer{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);border-radius:999px;padding:9px 13px;font-weight:900;z-index:4}
+.betbox{background:#141A2B;border:1px solid #262C3D;border-radius:20px;padding:14px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .betbox h3{text-align:center;margin-bottom:10px}
-.amt{display:flex;gap:8px;align-items:center;margin:8px 0}
-.amt button{width:42px;height:42px;border-radius:10px;border:0;background:#222;color:#fff;font-size:22px;cursor:pointer}
-.amt input{text-align:center}
+.amt{display:flex;gap:8px;align-items:center;margin:10px 0}
+.amt button{width:44px;height:44px;border-radius:50%;border:0;background:linear-gradient(90deg,#FFD700,#FF8C00);color:#111;font-size:24px;font-weight:900;cursor:pointer}
+.amt input{text-align:center;font-weight:900}
 .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.chips button{background:#222;border:0;color:#fff;border-radius:10px;padding:10px;cursor:pointer}
-.live div{display:flex;justify-content:space-between;padding:9px 6px;border-bottom:1px solid #222;font-size:14px}
-.win{color:#22c55e;font-weight:800}.lose{color:#ef4444;font-weight:800}
-.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.kpi div{background:#0b0e14;border:1px solid #333;border-radius:12px;padding:10px;text-align:center}
-.kpi b{color:#f5c518}
+.chips button{background:#22263A;border:0;color:#fff;border-radius:999px;padding:10px;cursor:pointer;font-weight:700}
+.live div{display:flex;justify-content:space-between;align-items:center;padding:10px 6px;border-bottom:1px solid #222;font-size:14px}
+.avatar{width:32px;height:32px;border-radius:50%;background:#22263A;display:inline-flex;align-items:center;justify-content:center;font-weight:900;margin-left:8px}
+.win{color:#22c55e;font-weight:800;background:rgba(34,197,94,.15);padding:5px 10px;border-radius:999px}.lose{color:#ef4444;font-weight:800;background:rgba(239,68,68,.15);padding:5px 10px;border-radius:999px}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.kpi div{background:#0A0E1A;border:1px solid #2A3348;border-radius:14px;padding:12px;text-align:center}
+.kpi b{color:#FFD700}
 .hidden{display:none!important}
-table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #222;padding:8px;text-align:right}
-.small{font-size:12px;color:#aaa;line-height:1.6}
-.wa{display:block;text-align:center;background:#25D366;color:#fff;text-decoration:none;border-radius:12px;padding:14px;font-weight:900;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #222;padding:9px;text-align:right}
+.small{font-size:12px;color:#8A93A6;line-height:1.6}
+.wa{display:block;text-align:center;background:linear-gradient(180deg,#25D366,#128C4B);color:#fff;text-decoration:none;border-radius:16px;padding:15px;font-weight:900;margin-top:10px;box-shadow:0 8px 20px rgba(37,211,102,.3)}
 </style>
 </head>
 <body>
 <header>
-<button class="logo" id="logoBtn">1GAMES</button>
-<div class="balance"><small>الرصيد</small><span id="balText">0.00 MAD</span></div>
+<button class="logo" id="logoBtn">✈️ 1GAMES</button>
+<div class="balance"><i></i><span><small>الرصيد</small><span id="balText">0.00 MAD</span></span></div>
 <button class="topdep" onclick="show('deposit')">+ إيداع</button>
 </header>
 <main>
 <!-- 1 - AVIATOR BOUHDO -->
 <section id="screen-aviator" class="screen active">
-<div style="text-align:center;margin-bottom:10px"><button class="badge" id="btnReal">حقيقي</button> <button class="badge off" id="btnBonus">بونص</button></div>
+<div style="text-align:center;margin-bottom:12px"><button class="badge" id="btnReal">حقيقي</button> <button class="badge off" id="btnBonus">بونص</button></div>
 <div class="sky"><div class="cloud c1"></div><div class="cloud c2"></div><div class="mount m1"></div><div class="mount m2"></div>
 <div class="timer" id="timerText">ضع رهانك الآن - 5</div><div class="mult" id="multText">x1.00</div><div id="plane">✈️</div></div>
-<div class="row" style="margin-top:12px">
+<div class="row" style="margin-top:14px">
 <div class="betbox"><h3>BET 1</h3><div class="amt"><button onclick="chg(1,-1)">-</button><input id="amt1" value="10"><button onclick="chg(1,1)">+</button><span>MAD</span></div><div class="chips"><button onclick="setAmt(1,1)">1</button><button onclick="setAmt(1,2)">2</button><button onclick="setAmt(1,5)">5</button><button onclick="setAmt(1,10)">10</button></div><button class="btn" id="betBtn1" onclick="placeBet(1)">BET</button></div>
 <div class="betbox"><h3>BET 2</h3><div class="amt"><button onclick="chg(2,-1)">-</button><input id="amt2" value="10"><button onclick="chg(2,1)">+</button><span>MAD</span></div><div class="chips"><button onclick="setAmt(2,1)">1</button><button onclick="setAmt(2,2)">2</button><button onclick="setAmt(2,5)">5</button><button onclick="setAmt(2,10)">10</button></div><button class="btn" id="betBtn2" onclick="placeBet(2)">BET</button></div>
 </div>
-<div class="card" style="margin-top:12px"><h2>الرهانات المباشرة</h2><div id="liveBets"></div></div>
+<div class="card" style="margin-top:14px"><h2><span>🔴</span>الرهانات المباشرة</h2><div id="liveBets"></div></div>
 </section>
 <!-- 2 - DEPOSIT BOUHDO -->
 <section id="screen-deposit" class="screen">
-<div class="card"><h2>الإيداع</h2><p class="mut">الحد: 50 - 5000 MAD . الرسوم: 0% . الوصل مطلوب</p>
-<div class="paybox">Cash Plus: <b>0762605846</b><br>Attijariwafa RIB: <b>007330001272330040118055</b><br>【entity-PayPal¦canonical_name=PayPal】: <b>oussamsjdaa@gmail.com</b><br>الاسم: <b>OUSSAMA JDAA</b></div>
+<div class="card"><h2><span>💰</span>الإيداع</h2><p class="mut">الحد: 50 - 5000 MAD . الرسوم: 0% . الوصل مطلوب</p>
+<div class="paybox" style="margin-top:12px">Cash Plus: <b>0762605846</b><br>Attijariwafa RIB: <b>007330001272330040118055</b><br>【entity-PayPal¦canonical_name=PayPal】: <b>oussamsjdaa@gmail.com</b><br>الاسم: <b>OUSSAMA JDAA</b></div>
 <label>المبلغ</label><input id="depAmt" type="number" placeholder="50 - 5000">
 <label>طريقة الدفع</label><select id="depMethod"><option>Cash Plus</option><option>Attijariwafa</option><option>【entity-PayPal¦canonical_name=PayPal】</option></select>
 <label>مرجع الوصل</label><input id="depRef" placeholder="رقم أو مرجع الوصل">
@@ -86,39 +98,39 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px
 </section>
 <!-- 3 - WITHDRAW BOUHDO -->
 <section id="screen-withdraw" class="screen">
-<div class="card"><h2>السحب</h2><p class="mut">الحد الأدنى: 90 MAD . الوصل مطلوب . KYC مطلوب فوق 500 MAD</p>
+<div class="card"><h2><span>💳</span>السحب</h2><p class="mut">الحد الأدنى: 90 MAD . الوصل مطلوب . KYC مطلوب فوق 500 MAD</p>
 <label>المبلغ</label><input id="wdAmt" type="number" placeholder="90 أو أكثر">
 <label>طريقة السحب</label><select id="wdMethod"><option>Cash Plus</option><option>Attijariwafa</option><option>【entity-PayPal¦canonical_name=PayPal】</option></select>
 <label>رقم الهاتف / RIB / 【entity-PayPal¦canonical_name=PayPal】</label><input id="wdDetail" placeholder="رقمك للتوصل">
 <label>صورة الوصل</label><input id="wdReceipt" type="file" accept="image/*">
 <button class="btn" onclick="submitWithdraw()">طلب سحب</button></div>
-<div class="card"><h2>KYC</h2><p class="mut">للسحب فوق 500 MAD، صوّر بطاقة التعريف.</p><input type="file" accept="image/*"><button class="btn dark" onclick="alert('تم إرسال KYC للمراجعة')">إرسال KYC</button></div>
+<div class="card"><h2><span>🪪</span>KYC</h2><p class="mut">للسحب فوق 500 MAD، صوّر بطاقة التعريف.</p><input type="file" accept="image/*"><button class="btn dark" onclick="alert('تم إرسال KYC للمراجعة')">إرسال KYC</button></div>
 </section>
 <!-- 4 - SERVICE BOUHDA -->
 <section id="screen-service" class="screen">
-<div class="card"><h2>خدمة العملاء</h2><p class="mut">لأي مشكل فالإيداع، السحب، ولا اللعبة، تواصل معانا.</p>
+<div class="card"><h2><span>🎧</span>خدمة العملاء</h2><p class="mut">لأي مشكل فالإيداع، السحب، ولا اللعبة، تواصل معانا.</p>
 <a class="wa" href="https://wa.me/212762605846" target="_blank">واتساب المغرب - 0762605846</a>
 <a class="wa" href="https://wa.me/4915733564425" target="_blank">واتساب - +49 1573 3564425</a>
 <div class="paybox" style="margin-top:12px">رقم الحساب: <b>898788347</b><br>Cash Plus: <b>0762605846</b><br>PayPal: <b>oussamsjdaa@gmail.com</b></div>
 <label>رسالتك</label><input id="msgText" placeholder="كتب مشكلتك هنا..."><button class="btn" onclick="sendMsg()">إرسال</button></div>
-<div class="card"><h2>أسئلة شائعة</h2><p class="mut">• الإيداع: صيفط الفلوس + صوّر الوصل + دير طلب إيداع.<br>• السحب: من 90 MAD، الوصل إجباري.<br>• البونص: أول إيداع +50%، مقفول حتى تكمل 10x wagering.</p></div>
+<div class="card"><h2><span>❓</span>أسئلة شائعة</h2><p class="mut">• الإيداع: صيفط الفلوس + صوّر الوصل + دير طلب إيداع.<br>• السحب: من 90 MAD، الوصل إجباري.<br>• البونص: أول إيداع +50%، مقفول حتى تكمل 10x wagering.</p></div>
 </section>
 <!-- 5 - LOGIN BOUHDO -->
 <section id="screen-login" class="screen">
-<div class="card"><h2>تسجيل الدخول</h2><p class="mut">رقم الهاتف (10 أرقام يبدأ بـ 06 / 07 / 05)</p>
+<div class="card"><h2><span>👤</span>تسجيل الدخول</h2><p class="mut">رقم الهاتف (10 أرقام يبدأ بـ 06 / 07 / 05)</p>
 <label>رقم الهاتف</label><input id="loginPhone" placeholder="06xxxxxxxx" inputmode="numeric">
 <label>كلمة السر (6 أحرف على الأقل)</label><input id="loginPass" type="password">
 <button class="btn" onclick="doLogin()">دخول</button>
 <p class="mut" style="margin-top:10px">الدخول لحساب موجود فقط. لا يتم إنشاء حساب تلقائيا. رقم خاطئ أو غير موجود = لا دخول.</p></div>
-<div class="card"><h2>إنشاء حساب</h2>
+<div class="card"><h2><span>✨</span>إنشاء حساب</h2>
 <label>رقم الهاتف</label><input id="regPhone" placeholder="06xxxxxxxx" inputmode="numeric">
 <label>كلمة السر (6 أحرف على الأقل)</label><input id="regPass" type="password">
 <button class="btn" onclick="doRegister()">تسجيل</button></div>
-<div class="card"><h2>حسابي</h2><div class="kpi"><div>الرصيد الحقيقي<br><b id="kpiReal">0.00 MAD</b></div><div>رصيد البونص (مقفول)<br><b id="kpiBonus">0.00 MAD</b></div></div><p class="mut" id="userInfo">ما مسجلش دابا</p><button class="btn dark" onclick="doLogout()">تسجيل الخروج</button></div>
+<div class="card"><h2><span>💰</span>حسابي</h2><div class="kpi"><div>الرصيد الحقيقي<br><b id="kpiReal">0.00 MAD</b></div><div>رصيد البونص (مقفول)<br><b id="kpiBonus">0.00 MAD</b></div></div><p class="mut" id="userInfo">ما مسجلش دابا</p><button class="btn dark" onclick="doLogout()">تسجيل الخروج</button></div>
 </section>
 <!-- 6 - ADMIN BOUHDO + MKHFI -->
 <section id="screen-admin" class="screen">
-<div class="card"><h2>لوحة المدير</h2><p class="mut">مخفية - لا تظهر للمستخدمين العاديين</p>
+<div class="card"><h2><span>🔒</span>لوحة المدير</h2><p class="mut">مخفية - لا تظهر للمستخدمين العاديين</p>
 <label>كود المدير</label><input id="adminCode" placeholder="كود المدير">
 <button class="btn gold" onclick="adminLogin()">دخول المدير</button>
 <div id="adminPanel" class="hidden">
@@ -165,7 +177,7 @@ document.getElementById('btnReal').onclick=()=>{mode='real';document.getElementB
 document.getElementById('btnBonus').onclick=()=>{mode='bonus';document.getElementById('btnBonus').classList.remove('off');document.getElementById('btnReal').classList.add('off');updateUI()};
 function placeBet(n){if(roundState!=='betting')return alert('سالا وقت الرهان');if(!user)return alert('سجل دخول أولا');let a=parseFloat(document.getElementById('amt'+n).value);if(mode==='real'){if(a>balance)return alert('الرصيد ما كافيش');balance-=a}else{if(a>bonus)return alert('رصيد البونص ما كافيش');bonus-=a}bets.push({n,amount:a,mode});document.getElementById('betBtn'+n).textContent='تم - كليكي باش تسحب';document.getElementById('betBtn'+n).onclick=()=>cashOut(n);updateUI();saveLocal()}
 function cashOut(n){let b=bets.find(x=>x.n===n);if(!b||roundState!=='flying')return;let win=b.amount*mult;if(b.mode==='real')balance+=win;else{bonus+=win;wagering+=win}bets=bets.filter(x=>x.n!==n);document.getElementById('betBtn'+n).textContent='BET';document.getElementById('betBtn'+n).onclick=()=>placeBet(n);updateUI();saveLocal();alert('ربحتي '+win.toFixed(2)+' MAD')}
-function fakeLive(){let names=['Youssef','Salma','Omar','Khadija','Mehdi','Aya','Karim','Imane','Adam','Sara'];let h='';for(let i=0;i<6;i++){let nm=names[Math.floor(Math.random()*names.length)];let amt=[5,10,20,50,100][Math.floor(Math.random()*5)];let m=(Math.random()*8+1.1).toFixed(2);let w=Math.random()>0.5;h+='<div><span>'+nm+' - '+amt+' MAD</span><span class="'+(w?'win':'lose')+'">'+(w?('x'+m+' +'+(amt*m).toFixed(0)+' MAD'):'خسر')+'</span></div>'}document.getElementById('liveBets').innerHTML=h}
+function fakeLive(){let names=['Youssef','Salma','Omar','Khadija','Mehdi','Aya','Karim','Imane','Adam','Sara'];let h='';for(let i=0;i<6;i++){let nm=names[Math.floor(Math.random()*names.length)];let amt=[5,10,20,50,100][Math.floor(Math.random()*5)];let m=(Math.random()*8+1.1).toFixed(2);let w=Math.random()>0.5;h+='<div><span><span class="avatar">'+nm[0]+'</span>'+nm+' - '+amt+' MAD</span><span class="'+(w?'win':'lose')+'">'+(w?('x'+m+' +'+(amt*m).toFixed(0)+' MAD'):'خسر')+'</span></div>'}document.getElementById('liveBets').innerHTML=h}
 function newRound(){let r=Math.random();if(r<0.001)crashPoint=1000;else if(r<0.05)crashPoint=1+Math.random()*1.5;else crashPoint=1+Math.random()*9;mult=1;roundState='betting';timer=5;document.getElementById('betBtn1').textContent='BET';document.getElementById('betBtn2').textContent='BET';document.getElementById('betBtn1').onclick=()=>placeBet(1);document.getElementById('betBtn2').onclick=()=>placeBet(2);fakeLive()}
 function tick(){let plane=document.getElementById('plane');
 if(roundState==='betting'){timer-=0.1;document.getElementById('timerText').textContent='ضع رهانك الآن - '+Math.max(0,Math.ceil(timer));document.getElementById('multText').textContent='x1.00';plane.style.left='10px';plane.style.bottom='50px';plane.style.transform='rotate(0deg)';if(timer<=0){roundState='flying';document.getElementById('timerText').textContent='طاير...'}}else{mult+=mult*0.012+0.008;let p=Math.min((mult-1)/10,1);let x=10+p*320;let y=50+p*p*240;plane.style.left=x+'px';plane.style.bottom=y+'px';plane.style.transform='rotate('+(-p*35)+'deg)';document.getElementById('multText').textContent='x'+mult.toFixed(2);document.getElementById('multText').style.color=mult>=2?'#22c55e':'#111';document.getElementById('timerText').textContent='طاير...';if(mult>=crashPoint){roundState='crashed';document.getElementById('multText').textContent='طار x'+crashPoint.toFixed(2);document.getElementById('timerText').textContent='انفجر! الجولة الجاية...';bets=[];setTimeout(newRound,3000)}}}
