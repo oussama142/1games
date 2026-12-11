@@ -1,32 +1,106 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>1GAMES - Aviator Morocco</title><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#070b1a;color:#fff;font-family:Arial;padding:12px}header{display:flex;justify-content:space-between;align-items:center;background:#0d1330;padding:10px;border-radius:12px}header b{font-size:20px;cursor:pointer}#bal{font-size:22px;color:#ffd700;font-weight:900}.card{background:#111a3d;border-radius:14px;padding:14px;margin-top:12px}.avi{height:190px;background:linear-gradient(#0b2a5e,#000);border-radius:12px;position:relative;overflow:hidden;text-align:center}.avi #mult{font-size:48px;font-weight:900;color:#ffd700;margin-top:20px}.avi #rocket{font-size:42px;position:absolute;left:20px;bottom:20px;transition:all 1s}button{border:0;border-radius:10px;padding:12px;font-weight:800;cursor:pointer}input{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#0a0f28;color:#fff;margin:6px 0}.row{display:flex;gap:8px}.row>*{flex:1}.green{background:#00c853;color:#fff}.red{background:#ff1744;color:#fff}.gold{background:#ffd700}.tabs{display:flex;gap:6px;margin-top:12px}.tabs button{flex:1;background:#1e2a5a;color:#fff;padding:10px}.tabs button.on{background:#ffd700;color:#000}.hidden{display:none}.betrow{display:flex;justify-content:space-between;padding:7px;border-bottom:1px solid #222;font-size:13px}.win{color:#00e676}.lose{color:#ff5252}.bank{background:#0a0f28;padding:10px;border-radius:10px;margin:6px 0;font-size:13px;line-height:1.8}.small{font-size:12px;color:#aaa}</style></head><body>
-<header><b id="logo">✈️ 1GAMES</b><div>الرصيد<br><span id="bal">0.00 MAD</span><div class="small">بونيس: <span id="bonus">0.00</span> 🔒</div></div><button onclick="logout()" style="background:#ff1744;color:#fff;padding:8px">خروج</button></header>
-<div id="loginBox" class="card"><h2>تسجيل الدخول</h2><p class="small">نمرة: 10 أرقام تبدا بـ 06 / 07 / 05 - كلمة السر: 6+ حروف</p><input id="phone" placeholder="06XXXXXXXX" inputmode="numeric"><input id="pass" type="password" placeholder="كلمة السر"><button class="gold" style="width:100%" onclick="login()">دخول</button><p class="small" style="margin-top:8px">عندكش حساب؟ غادي يتسجل حساب جديد بنفس النمرة، والرصيد يبدا من 0.</p><p id="loginErr" style="color:#ff5252"></p></div>
-<div id="app" class="hidden"><div class="card"><div class="avi"><div id="mult">x1.00</div><div id="timer">الجولة الجاية فـ 10 ثواني</div><div id="rocket">🚀</div></div><div class="row" style="margin-top:10px"><div class="card"><b>BET 1</b><input id="bet1" type="number" value="10"><button class="green" style="width:100%" onclick="placeBet(1)">BET</button><button class="red hidden" style="width:100%" id="cash1" onclick="cashout(1)">CASHOUT</button><div id="bet1Info" class="small"></div></div><div class="card"><b>BET 2</b><input id="bet2" type="number" value="10"><button class="green" style="width:100%" onclick="placeBet(2)">BET</button><button class="red hidden" style="width:100%" id="cash2" onclick="cashout(2)">CASHOUT</button><div id="bet2Info" class="small"></div></div></div><div class="card"><b>🔴 Live Bets</b><div id="live"></div></div></div>
-<div class="tabs"><button class="on" onclick="showTab('dep',this)">💰 شحن</button><button onclick="showTab('with',this)">💸 سحب</button><button onclick="showTab('kyc',this)">🪪 KYC</button><button onclick="showTab('bon',this)">🎁 بونيس</button></div>
-<div id="tab-dep" class="card"><h3>شحن - 50 إلى 5000 MAD - 0% رسوم</h3><div class="bank"><b>Cash Plus:</b> 0762605846<br><b>Attijariwafa:</b> 007330001272330040118055 - OUSSAMA JDAA<br><b>PayPal:</b> oussamsjdaa@gmail.com<br><b>رقم الحساب:</b> 898788347</div><input id="depAmt" type="number" placeholder="المبلغ 50 - 5000"><input id="depReceipt" placeholder="رقم الوصل - ضروري"><button class="gold" style="width:100%" onclick="deposit()">إرسال طلب الشحن</button><p id="depMsg" class="small"></p><h4>طلباتي</h4><div id="myDeps" class="small"></div></div>
-<div id="tab-with" class="card hidden"><h3>سحب - من 90 MAD</h3><input id="withAmt" type="number" placeholder="المبلغ - من 90"><input id="withReceipt" placeholder="رقم الوصل - ضروري"><button class="gold" style="width:100%" onclick="withdraw()">إرسال طلب السحب</button><p id="withMsg" class="small"></p><div id="myWiths" class="small"></div></div>
-<div id="tab-kyc" class="card hidden"><h3>KYC - ضروري للسحب فوق 500 MAD</h3><input id="kycName" placeholder="الاسم الكامل"><input id="kycCin" placeholder="رقم البطاقة الوطنية"><button class="gold" style="width:100%" onclick="sendKyc()">إرسال KYC</button><p id="kycMsg" class="small"></p></div>
-<div id="tab-bon" class="card hidden"><h3>🎁 بونيس أول شحن +50%</h3><p>البونيس فمحفظة مقفولة 🔒 - يتفتح بعد 10x wagering</p><p>البونيس: <b id="bonus2">0.00</b></p><p>التقدم: <b id="wager">0</b> / 10x</p></div></div>
-<div id="admin" class="card hidden"><h2>👑 Admin Panel</h2><div id="adminList"></div><button onclick="document.getElementById('admin').classList.add('hidden')" style="background:#333;color:#fff;width:100%;margin-top:8px">إغلاق</button></div>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1GAMES - Aviator</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,Arial}body{margin:0;background:#0a0f2a;color:#fff}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px;background:#0d1440}
+.logo{font-weight:900;font-size:22px;cursor:pointer;user-select:none}
+.bal{color:#ffd700;font-size:22px;font-weight:900}
+.card{background:#131a4a;margin:12px;border-radius:14px;padding:16px}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #2a3570;background:#0a0f2a;color:#fff;margin:7px 0;font-size:16px}
+.btn{width:100%;padding:13px;border:0;border-radius:10px;background:#ffd700;font-weight:900;font-size:17px;cursor:pointer;color:#000}
+.btn2{background:#22c55e;color:#fff;padding:12px;border-radius:10px;border:0;font-weight:900;cursor:pointer;width:100%}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.game{height:230px;background:linear-gradient(#0d2a5a,#050a20);border-radius:12px;position:relative;overflow:hidden;text-align:center}
+.mult{font-size:54px;font-weight:900;color:#22ff88;padding-top:18px}
+.rocket{font-size:52px;position:absolute;left:50%;bottom:18px;transform:translateX(-50%)}
+.live{font-size:14px}.win{color:#22ff88}.lose{color:#ff5555}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px}
+.tab{background:#1a2360;border:0;color:#fff;padding:11px;border-radius:10px;cursor:pointer}
+.tab.on{background:#ffd700;color:#000;font-weight:900}
+.hide{display:none}.small{font-size:12px;color:#bbb;line-height:1.7}
+.err{color:#ff7777;text-align:center}.ok{color:#22ff88;text-align:center}
+.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #222}
+</style>
+</head>
+<body>
+<div class="top"><div><button onclick="logout()" style="background:#e11d48;color:#fff;border:0;padding:9px 13px;border-radius:9px">خروج</button></div><div style="text-align:center"><div class="bal" id="balTop">MAD 0.00</div><small>🔒 بونيس: <span id="bonusTop">0.00</span></small></div><div class="logo" id="logo">1GAMES</div></div>
+
+<div class="card" id="loginCard">
+<h2 style="text-align:center">تسجيل الدخول</h2>
+<p class="small" style="text-align:center">نمرة: 10 أرقام تبدا بـ 06 / 07 / 05 - كلمة السر: +6 حروف</p>
+<input id="phone" placeholder="06XXXXXXXX" maxlength="10">
+<input id="pass" type="password" placeholder="كلمة السر">
+<div id="loginMsg"></div>
+<button class="btn" onclick="doLogin()">دخول</button>
+<p class="small" style="text-align:center">ما عندكش حساب؟ سجل حساب جديد من تحت.</p>
+<button class="btn2" onclick="doRegister()">تسجيل حساب جديد</button>
+<p class="small" style="text-align:center">الدخول ما كيصاوبش حساب بوحدو. إلا ما كاينش الحساب غادي يقول الحساب غير موجود.</p>
+</div>
+
+<div id="app" class="hide">
+<div class="card">
+<div class="game"><div class="mult" id="mult">x1.00</div><div id="timer">الجولة الجاية ف 10 ثواني</div><div class="rocket" id="rocket">🚀</div></div>
+<div style="margin-top:10px" class="grid2">
+<div><input id="bet1" value="10" type="number"><button class="btn2" onclick="placeBet(1)">BET 1</button></div>
+<div><input id="bet2" value="10" type="number"><button class="btn2" onclick="placeBet(2)">BET 2</button></div>
+</div>
+<p class="small" style="text-align:center">Auto Cashout: 2.00x</p>
+<button class="btn2" style="background:#f59e0b" onclick="cashout()">Cashout ف <span id="cashLabel">x1.00</span></button>
+</div>
+<div class="card"><b>🔴 Live Bets</b><div id="liveBets"></div></div>
+<div class="tabs"><button class="tab on" onclick="showTab('dep',this)">💰 شحن</button><button class="tab" onclick="showTab('with',this)">💸 سحب</button><button class="tab" onclick="showTab('kyc',this)">🪪 KYC</button><button class="tab" onclick="showTab('bonus',this)">🎁 بونيس</button></div>
+<div class="card" id="tab-dep">
+<h3>الشحن - 50 إلى 5000 MAD - 0% رسوم</h3>
+<p class="small"><b>Cash Plus:</b> 0762605846<br><b>Attijariwafa:</b> 007330001272330040118055<br><b>【entity-PayPal¦canonical_name=PayPal】:</b> oussamsjdaa@gmail.com<br>الاسم: OUSSAMA JDAA<br>رقم الحساب: 898788347</p>
+<input id="depAmt" type="number" placeholder="المبلغ 50 - 5000">
+<input id="depRef" placeholder="رقم الوصل - ضروري">
+<button class="btn" onclick="sendDeposit()">إرسال طلب الشحن</button>
+<div id="depMsg"></div><h4>طلباتي</h4><div id="myDeposits"></div>
+</div>
+<div class="card hide" id="tab-with"><h3>السحب - من 90 MAD</h3><input id="withAmt" type="number" placeholder="المبلغ - من 90"><input id="withRef" placeholder="رقم الوصل - ضروري"><button class="btn" onclick="sendWithdraw()">إرسال طلب السحب</button><div id="withMsg"></div><p class="small">السحب فوق 500 كيحتاج KYC.</p></div>
+<div class="card hide" id="tab-kyc"><h3>KYC - التحقق من الهوية</h3><input id="kycName" placeholder="الاسم الكامل"><input id="kycCin" placeholder="رقم البطاقة"><button class="btn" onclick="sendKyc()">إرسال KYC</button><div id="kycMsg"></div></div>
+<div class="card hide" id="tab-bonus"><h3>🎁 البونيس</h3><p>البونيس المقفول: <b id="bonusBox">0.00</b> MAD</p><p class="small">أول شحن +50% بونيس فمحفظة بوحدها، ما مخلطش مع الفلوس الحقيقية. كيتفتح بعد 10x wagering.</p><p class="small">التقدم: <span id="wagerBox">0</span> / 10x</p></div>
+<div class="card hide" id="adminCard"><h3>🔐 لوحة الأدمن</h3><div id="adminLogin"><input id="adminPass" type="password" placeholder="كود الأدمن"><button class="btn" onclick="adminLogin()">دخول الأدمن</button><p class="small">الأكواد: admin123 - 2026 - OUSSAMA2026 - V35 - ADMIN35 - V38</p></div><div id="adminPanel" class="hide"><h4>طلبات الشحن</h4><div id="adminDeps"></div><h4>اللاعبين</h4><div id="adminUsers"></div><h4>KYC</h4><div id="adminKyc"></div></div></div>
+<p class="small" style="text-align:center;padding:10px">خدمة الزبناء: WhatsApp +49 1573 3564425 - المغرب 0762605846</p>
+</div>
 <script>
-let user=null,balance=0,bonus=0,wagerCount=0,mult=1,playing=false,crashed=false,bets={1:null,2:null},roundTimer=10,logoClicks=0,allUsers=JSON.parse(localStorage.getItem('g_users')||'{}'),allReq=JSON.parse(localStorage.getItem('g_req')||'[]');
-function save(){localStorage.setItem('g_users',JSON.stringify(allUsers));localStorage.setItem('g_req',JSON.stringify(allReq));}
-function login(){let ph=document.getElementById('phone').value.trim(),pw=document.getElementById('pass').value,err=document.getElementById('loginErr');if(!/^(06|07|05)[0-9]{8}$/.test(ph)){err.textContent='النمرة خاصها 10 أرقام وتبدا بـ 06 / 07 / 05';return;}if(pw.length<6){err.textContent='كلمة السر خاصها 6+ حروف';return;}if(allUsers[ph]&&allUsers[ph].pass!==pw){err.textContent='كلمة السر غالطة';return;}if(!allUsers[ph]){allUsers[ph]={pass:pw,balance:0,bonus:0,wager:0};save();}user=ph;balance=allUsers[ph].balance;bonus=allUsers[ph].bonus;wagerCount=allUsers[ph].wager;document.getElementById('loginBox').classList.add('hidden');document.getElementById('app').classList.remove('hidden');updateUI();renderMy();err.textContent='';}
-function logout(){user=null;document.getElementById('app').classList.add('hidden');document.getElementById('loginBox').classList.remove('hidden');}
-function updateUI(){document.getElementById('bal').textContent=balance.toFixed(2)+' MAD';document.getElementById('bonus').textContent=bonus.toFixed(2);document.getElementById('bonus2').textContent=bonus.toFixed(2);document.getElementById('wager').textContent=wagerCount;if(user){allUsers[user]={pass:allUsers[user].pass,balance:balance,bonus:bonus,wager:wagerCount};save();}}
-function showTab(id,btn){['dep','with','kyc','bon'].forEach(t=>document.getElementById('tab-'+t).classList.add('hidden'));document.getElementById('tab-'+id).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');}
-function deposit(){let a=parseFloat(document.getElementById('depAmt').value),r=document.getElementById('depReceipt').value.trim();if(!a||a<50||a>5000){document.getElementById('depMsg').textContent='المبلغ بين 50 و 5000';return;}if(!r){document.getElementById('depMsg').textContent='الوصل ضروري';return;}allReq.push({type:'deposit',user:user,amt:a,receipt:r,status:'pending',time:new Date().toLocaleString()});save();renderMy();document.getElementById('depMsg').textContent='✅ تم إرسال الطلب - تسنى موافقة الأدمن';}
-function withdraw(){let a=parseFloat(document.getElementById('withAmt').value),r=document.getElementById('withReceipt').value.trim();if(!a||a<90){document.getElementById('withMsg').textContent='السحب من 90 MAD';return;}if(a>balance){document.getElementById('withMsg').textContent='الرصيد ناقص';return;}if(!r){document.getElementById('withMsg').textContent='الوصل ضروري';return;}allReq.push({type:'withdraw',user:user,amt:a,receipt:r,status:'pending',time:new Date().toLocaleString()});save();renderMy();document.getElementById('withMsg').textContent='✅ تم إرسال طلب السحب';}
-function sendKyc(){let n=document.getElementById('kycName').value.trim(),c=document.getElementById('kycCin').value.trim();if(!n||!c){document.getElementById('kycMsg').textContent='عمر الاسم والبطاقة';return;}allReq.push({type:'kyc',user:user,amt:0,receipt:n+' - '+c,status:'pending',time:new Date().toLocaleString()});save();document.getElementById('kycMsg').textContent='✅ تم إرسال KYC';}
-function renderMy(){if(!user)return;document.getElementById('myDeps').innerHTML=allReq.filter(x=>x.user===user&&x.type==='deposit').map(x=>x.amt+' MAD - '+x.status).join('<br>')||'ماكاين والو';document.getElementById('myWiths').innerHTML=allReq.filter(x=>x.user===user&&x.type==='withdraw').map(x=>x.amt+' MAD - '+x.status).join('<br>')||'ماكاين والو';}
-function placeBet(n){let amt=parseFloat(document.getElementById('bet'+n).value);if(!amt||amt<=0||amt>balance){alert('الرصيد ناقص أو المبلغ غالط');return;}if(bets[n])return;balance-=amt;bets[n]={amt:amt};document.getElementById('cash'+n).classList.remove('hidden');document.getElementById('bet'+n+'Info').textContent='BET: '+amt+' MAD';updateUI();}
-function cashout(n){if(!bets[n]||crashed)return;let win=bets[n].amt*mult;balance+=win;wagerCount++;if(bonus>0&&wagerCount>=10){balance+=bonus;bonus=0;alert('🎉 البونيس تفتح!');}document.getElementById('bet'+n+'Info').textContent='✅ ربحتي '+win.toFixed(2);bets[n]=null;document.getElementById('cash'+n).classList.add('hidden');updateUI();}
-function fakeLive(){let names=['Youssef','Salma','Omar','Imane','Karim','Nada','Mehdi','Sara'];let h='';for(let i=0;i<6;i++){let win=Math.random()<0.5;let amt=(Math.floor(Math.random()*200)+5);let m=(Math.random()*5+1.1).toFixed(2);h+='<div class="betrow"><span>'+names[Math.floor(Math.random()*names.length)]+'***</span><span>'+amt+' MAD</span><span class="'+(win?'win':'lose')+'">'+(win?'✅ +'+(amt*m).toFixed(0)+' @x'+m:'❌ -'+amt+' @x'+m)+'</span></div>';}document.getElementById('live').innerHTML=h;}
+let users=JSON.parse(localStorage.getItem('g_users')||'{}');
+let cur=localStorage.getItem('g_cur')||'';
+let deposits=JSON.parse(localStorage.getItem('g_deps')||'[]');
+let kycs=JSON.parse(localStorage.getItem('g_kyc')||'[]');
+let myBets={1:0,2:0},myActive=false,curMult=1,crashed=false,countdown=10,wager=parseFloat(localStorage.getItem('g_wager')||'0');
+let clicks=0;document.getElementById('logo').onclick=()=>{clicks++;if(clicks>=5){document.getElementById('adminCard').classList.remove('hide');clicks=0;}};
+function save(){localStorage.setItem('g_users',JSON.stringify(users));localStorage.setItem('g_deps',JSON.stringify(deposits));localStorage.setItem('g_kyc',JSON.stringify(kycs));localStorage.setItem('g_wager',String(wager));}
+function validPhone(p){return /^(06|07|05)\d{8}$/.test(p)}
+function refresh(){if(!cur)return;let u=users[cur];document.getElementById('balTop').textContent='MAD '+u.balance.toFixed(2);document.getElementById('bonusTop').textContent=u.bonus.toFixed(2);document.getElementById('bonusBox').textContent=u.bonus.toFixed(2);document.getElementById('wagerBox').textContent=wager.toFixed(1);renderMyDeps();renderAdmin();}
+function showApp(){document.getElementById('loginCard').classList.add('hide');document.getElementById('app').classList.remove('hide');refresh();}
+if(cur&&users[cur])showApp();
+function doLogin(){let p=document.getElementById('phone').value.trim(),pw=document.getElementById('pass').value;let m=document.getElementById('loginMsg');if(!validPhone(p)){m.innerHTML='<p class="err">النمرة خاصها 10 أرقام وتبدا بـ 06 / 07 / 05</p>';return;}if(pw.length<6){m.innerHTML='<p class="err">كلمة السر خاصها +6 حروف</p>';return;}if(!users[p]){m.innerHTML='<p class="err">الحساب غير موجود. سجل حساب جديد.</p>';return;}if(users[p].pass!==pw){m.innerHTML='<p class="err">كلمة السر غالطة.</p>';return;}cur=p;localStorage.setItem('g_cur',p);m.innerHTML='<p class="ok">مرحبا بيك</p>';showApp();}
+function doRegister(){let p=document.getElementById('phone').value.trim(),pw=document.getElementById('pass').value;let m=document.getElementById('loginMsg');if(!validPhone(p)){m.innerHTML='<p class="err">النمرة خاصها 10 أرقام وتبدا بـ 06 / 07 / 05</p>';return;}if(pw.length<6){m.innerHTML='<p class="err">كلمة السر خاصها +6 حروف</p>';return;}if(users[p]){m.innerHTML='<p class="err">هاد الحساب كاين من قبل. دخل بيه.</p>';return;}users[p]={pass:pw,balance:0,bonus:0,firstDep:true};save();cur=p;localStorage.setItem('g_cur',p);m.innerHTML='<p class="ok">تسال الحساب. الرصيد 0</p>';showApp();}
+function logout(){cur='';localStorage.removeItem('g_cur');location.reload();}
+function showTab(id,el){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));el.classList.add('on');['dep','with','kyc','bonus'].forEach(x=>document.getElementById('tab-'+x).classList.add('hide'));document.getElementById('tab-'+id).classList.remove('hide');}
+function placeBet(n){let amt=parseFloat(document.getElementById('bet'+n).value||'0');if(!cur||!users[cur])return;if(amt<=0||amt>users[cur].balance){alert('الرصيد ما كافيش');return;}if(myActive){alert('الجولة بدات');return;}users[cur].balance-=amt;myBets[n]=amt;myActive=true;save();refresh();}
+function cashout(){if(!myActive||crashed)return;let total=0;for(let k in myBets){if(myBets[k])total+=myBets[k]*curMult;}users[cur].balance+=total;wager+=total/10;myBets={1:0,2:0};myActive=false;save();refresh();alert('ربحتي '+total.toFixed(2)+' MAD');}
+function sendDeposit(){let a=parseFloat(document.getElementById('depAmt').value||'0'),r=document.getElementById('depRef').value.trim();let m=document.getElementById('depMsg');if(a<50||a>5000){m.innerHTML='<p class="err">المبلغ من 50 حتى 5000</p>';return;}if(!r){m.innerHTML='<p class="err">رقم الوصل ضروري</p>';return;}deposits.push({phone:cur,amt:a,ref:r,status:'pending'});save();refresh();m.innerHTML='<p class="ok">تصيفط الطلب. تسنى الأدمن يأكدو.</p>';}
+function renderMyDeps(){document.getElementById('myDeposits').innerHTML=deposits.filter(d=>d.phone===cur).map(d=>`<div class="row"><span>${d.amt} MAD - ${d.ref}</span><span>${d.status}</span></div>`).join('')||'ماكاين والو';}
+function sendWithdraw(){let a=parseFloat(document.getElementById('withAmt').value||'0'),r=document.getElementById('withRef').value.trim();let m=document.getElementById('withMsg');if(a<90){m.innerHTML='<p class="err">السحب من 90</p>';return;}if(!r){m.innerHTML='<p class="err">رقم الوصل ضروري</p>';return;}if(a>users[cur].balance){m.innerHTML='<p class="err">الرصيد ما كافيش</p>';return;}users[cur].balance-=a;deposits.push({phone:cur,amt:-a,ref:r,status:'withdraw-pending'});save();refresh();m.innerHTML='<p class="ok">تصيفط طلب السحب.</p>';}
+function sendKyc(){let n=document.getElementById('kycName').value.trim(),c=document.getElementById('kycCin').value.trim();let m=document.getElementById('kycMsg');if(!n||!c){m.innerHTML='<p class="err">عمر الاسم ورقم البطاقة</p>';return;}kycs.push({phone:cur,name:n,cin:c,status:'pending'});save();m.innerHTML='<p class="ok">تصيفط KYC. تسنى المراجعة.</p>';}
+function adminLogin(){let p=document.getElementById('adminPass').value;if(['admin123','2026','OUSSAMA2026','V35','ADMIN35','V38'].includes(p)){document.getElementById('adminLogin').classList.add('hide');document.getElementById('adminPanel').classList.remove('hide');renderAdmin();}else alert('الكود غالط');}
+function renderAdmin(){document.getElementById('adminDeps').innerHTML=deposits.map((d,i)=>`<div class="row"><span>${d.phone} - ${d.amt} - ${d.ref} - ${d.status}</span><button onclick="approveDep(${i})">قبول</button> <button onclick="rejectDep(${i})">رفض</button></div>`).join('')||'ماكاين والو';document.getElementById('adminUsers').innerHTML=Object.keys(users).map(p=>`<div class="row"><span>${p} - رصيد ${users[p].balance.toFixed(2)} - بونيس ${users[p].bonus.toFixed(2)}</span></div>`).join('');document.getElementById('adminKyc').innerHTML=kycs.map((k,i)=>`<div class="row"><span>${k.phone} - ${k.name} - ${k.cin} - ${k.status}</span><button onclick="approveKyc(${i})">قبول</button></div>`).join('')||'ماكاين والو';}
+function approveDep(i){let d=deposits[i];if(d.status!=='pending'&&d.status!=='withdraw-pending')return;if(d.status==='pending'){let u=users[d.phone];u.balance+=d.amt;if(u.firstDep){u.bonus+=d.amt*0.5;u.firstDep=false;}d.status='approved';}else{d.status='withdraw-approved';}save();refresh();alert('تم القبول');}
+function rejectDep(i){deposits[i].status='rejected';if(deposits[i].amt<0)users[deposits[i].phone].balance-=deposits[i].amt;save();refresh();}
+function approveKyc(i){kycs[i].status='approved';save();renderAdmin();}
+let names=['Salma','Omar','Imane','Nada','Youssef','Aya','Karim','Sara'];
+function fakeLive(){let h='';for(let i=0;i<6;i++){let n=names[Math.floor(Math.random()*names.length)],amt=Math.floor(Math.random()*200)+20,crash=(Math.random()*8+1.2).toFixed(2),robot=Math.floor(Math.random()*1000)+1;let win=robot<=50;h+=`<div class="row"><span>***${n}</span><span>MAD ${amt}</span><span class="${win?'win':'lose'}">${win?'✅ +':'❌ -'} x${crash}@ ${robot}</span></div>`;}document.getElementById('liveBets').innerHTML=h;}
 fakeLive();setInterval(fakeLive,8000);
-setInterval(()=>{if(playing)return;roundTimer--;document.getElementById('timer').textContent='الجولة الجاية فـ '+roundTimer+' ثواني';if(roundTimer<=0){startRound();}},1000);
-function startRound(){playing=true;crashed=false;mult=1;let crashPoint=1+Math.random()*8;if(Math.random()<0.05)crashPoint=1+Math.random()*100;let iv=setInterval(()=>{mult+=0.08+Math.random()*0.25;document.getElementById('mult').textContent='x'+mult.toFixed(2);document.getElementById('mult').style.color=mult>=2?'#00e676':'#ffd700';document.getElementById('rocket').style.bottom=(20+mult*8)+'px';document.getElementById('rocket').style.left=(20+mult*6)+'px';if(mult>=crashPoint){clearInterval(iv);crashed=true;document.getElementById('mult').textContent='💥 CRASH @ x'+crashPoint.toFixed(2);document.getElementById('mult').style.color='#ff1744';[1,2].forEach(n=>{if(bets[n]){document.getElementById('bet'+n+'Info').textContent='❌ خسرتي '+bets[n].amt;bets[n]=null;document.getElementById('cash'+n).classList.add('hidden');}});setTimeout(()=>{playing=false;roundTimer=10;document.getElementById('rocket').style.bottom='20px';document.getElementById('rocket').style.left='20px';},3000);}},300);}
-document.getElementById('logo').onclick=()=>{logoClicks++;if(logoClicks>=5){let p=prompt('Admin password:');if(p==='admin123'){openAdmin();}logoClicks=0;}};
-function openAdmin(){document.getElementById('admin').classList.remove('hidden');document.getElementById('adminList').innerHTML=allReq.map((r,i)=>'<div class="bank">'+r.type+' - '+r.user+' - '+r.amt+' - '+r.receipt+' - '+r.status+'<br><button class="green" onclick="approve('+i+')">✅ قبول</button> <button class="red" onclick="reject('+i+')">❌ رفض</button></div>').join('')||'ماكاين والو';}
-function approve(i){let r=allReq[i];r.status='approved';if(r.type==='deposit'){if(!allUsers[r.user])allUsers[r.user]={pass:'',balance:0,bonus:0,wager:0};allUsers[r.user].balance+=r.amt;allUsers[r.user].bonus+=r.amt*0.5;if(r.user===user){balance=allUsers[r.user].balance;bonus=allUsers[r.user].bonus;updateUI();}}if(r.type==='withdraw'){if(allUsers[r.user])allUsers[r.user].balance-=r.amt;if(r.user===user){balance=allUsers[r.user].balance;updateUI();}}save();openAdmin();renderMy();alert('تم القبول ✅');}
-function reject(i){allReq[i].status='rejected';save();openAdmin();renderMy();}
-</script></body></html>
+let flying=false,crashPoint=2;
+function newRound(){let r=Math.random();if(r<0.001)crashPoint=150+Math.random()*850;else if(r<0.05)crashPoint=5+Math.random()*20;else crashPoint=1.1+Math.random()*5;curMult=1;crashed=false;flying=true;}
+newRound();
+setInterval(()=>{if(!flying){countdown--;document.getElementById('timer').textContent='الجولة الجاية ف '+countdown+' ثواني';if(countdown<=0){flying=true;curMult=1;}return;}curMult+=curMult*0.02+0.02;document.getElementById('mult').textContent='x'+curMult.toFixed(2);document.getElementById('cashLabel').textContent='x'+curMult.toFixed(2);let h=Math.min(160,(curMult/crashPoint)*160);document.getElementById('rocket').style.bottom=(18+h)+'px';if(curMult>=2&&myActive)cashout();if(curMult>=crashPoint){crashed=true;flying=false;countdown=10;document.getElementById('mult').textContent='💥 x'+curMult.toFixed(2);document.getElementById('timer').textContent='طاحت! الجولة الجاية ف 10 ثواني';if(myActive){myBets={1:0,2:0};myActive=false;}setTimeout(()=>{document.getElementById('rocket').style.bottom='18px';},500);}},200);
+</script>
+</body>
+</html>
