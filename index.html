@@ -11,14 +11,13 @@ body{background:#0A0F1E;color:#E6EAF2;padding-bottom:96px;overflow-x:hidden}
 button{cursor:pointer;border:0}input{outline:none}::-webkit-scrollbar{display:none}
 .top{position:sticky;top:0;z-index:100;background:rgba(10,15,30,.97);backdrop-filter:blur(14px);border-bottom:1px solid #1C2742}
 .top-in{max-width:680px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 12px;gap:10px}
-/* ===== LOGO BLEU PRO ===== */
-.logo-wrap{display:flex;align-items:center;gap:9px;cursor:pointer}
+.logo-wrap{display:flex;align-items:center;gap:9px;cursor:pointer;user-select:none}
 .logo-icon{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#2563EB,#1D4ED8 55%,#0EA5E9);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(37,99,235,.45),inset 0 1px 0 rgba(255,255,255,.35);flex-shrink:0}
 .logo-icon svg{width:24px;height:24px}
 .logo-txt{line-height:1}.logo-txt b{font-size:22px;font-weight:900;letter-spacing:-.8px;color:#fff}.logo-txt b i{font-style:normal;color:#3B82F6}.logo-txt span{display:block;font-size:7px;letter-spacing:3.5px;color:#7A869F;font-weight:800;margin-top:2px}
 .bals{display:flex;gap:6px;align-items:center}
 .bal{background:#121B33;border:1px solid #1C2742;border-radius:10px;padding:7px 10px;min-width:78px;text-align:center}.bal small{display:block;font-size:8px;color:#7A869F;letter-spacing:1px;font-weight:700}.bal b{font-size:13px}.bal.gold b{color:#FBBF24}
-.btn-top-dep{background:#2563EB;color:#fff;padding:10px 14px;border-radius:10px;font-weight:800;font-size:12px;box-shadow:0 4px 14px rgba(37,99,235,.4)}
+.btn-top-dep{background:#2563EB;color:#fff;padding:10px 14px;border-radius:10px;font-weight:800;font-size:12px}
 .avatar{width:36px;height:36px;border-radius:50%;background:#1E293B;border:1px solid #334155;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
 .ticker{background:#0D1328;border-bottom:1px solid #1C2742;overflow:hidden;white-space:nowrap;padding:6px 0;font-size:11px;color:#9AA6C0}.ticker span{display:inline-block;animation:mq 28s linear infinite}.ticker b{color:#3B82F6}
 @keyframes mq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
@@ -62,7 +61,6 @@ input,select{width:100%;padding:13px;border-radius:11px;border:1px solid #1C2742
 .tabs{display:flex;gap:4px;background:#0A0F1E;padding:4px;border-radius:999px;margin:8px 0}.tabs button{flex:1;padding:9px;border-radius:999px;background:transparent;color:#8B96AD;font-weight:700;font-size:12px}.tabs button.active{background:#fff;color:#000}
 .badge{display:inline-block;padding:4px 8px;border-radius:999px;font-size:10px;font-weight:700}.bg-g{background:rgba(34,197,94,.15);color:#22C55E}.bg-y{background:rgba(251,191,36,.15);color:#FBBF24}.bg-b{background:rgba(59,130,246,.15);color:#3B82F6}
 .ic{width:32px;height:32px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;background:#1E293B;border:1px solid #334155}
-/* ===== BANK LOGOS PRO ===== */
 .paygrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0}
 .payopt{border:2px solid #1C2742;background:#0F172A;border-radius:14px;padding:12px 6px;text-align:center;position:relative;overflow:hidden}
 .payopt.active{border-color:#2563EB;background:rgba(37,99,235,.08);box-shadow:0 6px 18px rgba(37,99,235,.2)}
@@ -70,6 +68,14 @@ input,select{width:100%;padding:13px;border-radius:11px;border:1px solid #1C2742
 .bank-logo{height:38px;display:flex;align-items:center;justify-content:center;margin:0 auto 7px}
 .bank-logo svg{height:100%;max-width:100%}
 .payopt b{font-size:12px;display:block}.payopt small{font-size:10px;color:#8B96AD;line-height:1.4;display:block;margin-top:2px}
+/* ===== القفلة على البنوك ===== */
+.payopt.locked{opacity:.55;filter:grayscale(.7);cursor:not-allowed;border-color:#334155;background:#0B1220}
+.payopt.locked.active{border-color:#334155;background:#0B1220;box-shadow:none}
+.payopt.locked.active:after{display:none}
+.lock-badge{position:absolute;inset:0;background:rgba(2,6,23,.68);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;z-index:3;backdrop-filter:blur(1px)}
+.lock-badge .lock-ic{font-size:22px}
+.lock-badge b{font-size:11px;color:#fff!important}
+.lock-badge span{font-size:10px;color:#FBBF24;font-weight:800}
 .bankbox{background:#0A0F1E;border:1px dashed #3B82F6;border-radius:11px;padding:13px;margin:10px 0;font-size:13px;line-height:1.7}.bankbox b{color:#60A5FA}.bankbox button{float:right;background:#2563EB;color:#fff;padding:6px 11px;border-radius:8px;font-weight:800;font-size:11px}
 .amtgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:8px 0}.amtgrid button{padding:11px;background:#1E293B;color:#fff;border-radius:10px;font-weight:700}.amtgrid button.active{background:#2563EB}
 .upload{border:2px dashed #1C2742;border-radius:11px;padding:16px;text-align:center;background:#0A0F1E;margin:8px 0}
@@ -93,10 +99,32 @@ input,select{width:100%;padding:13px;border-radius:11px;border:1px solid #1C2742
 .toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#111A2F;border:1px solid #2563EB;color:#fff;padding:11px 18px;border-radius:999px;font-size:12px;font-weight:700;z-index:99999;display:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .flash{position:fixed;inset:0;background:radial-gradient(400px 200px at 50% 40%,rgba(37,99,235,.25),transparent);pointer-events:none;z-index:9998;display:none}
 .trust{max-width:680px;margin:0 auto;padding:0 12px 8px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.trust span{background:#111A2F;border:1px solid #1C2742;padding:6px 10px;border-radius:999px;font-size:10px;color:#8B96AD;font-weight:600}
+/* ===== ADMIN MODAL - جديد ===== */
+#adminModal{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:100000;display:none;align-items:center;justify-content:center;padding:16px}
+#adminModal.show{display:flex}
+.admin-box{background:#111A2F;border:1px solid #2563EB;border-radius:18px;padding:20px;width:100%;max-width:360px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.admin-box h3{text-align:center;font-size:18px}
+.admin-row{display:flex;gap:8px;margin-top:10px}
+.admin-row button{flex:1}
+.admin-item{background:#0A0F1E;border:1px solid #1C2742;border-radius:11px;padding:10px;margin-top:8px;font-size:12px;line-height:1.6}
+.admin-item .row{display:flex;gap:6px;margin-top:6px}
+.admin-item .row button{padding:8px;border-radius:8px;font-weight:800;font-size:11px}
 </style>
 </head>
 <body>
 <div id="toast" class="toast"></div><div id="flash" class="flash"></div>
+
+<!-- ADMIN MODAL -->
+<div id="adminModal"><div class="admin-box">
+<div style="text-align:center;font-size:32px">🔐</div>
+<h3>Admin Panel</h3><p class="muted" style="text-align:center">دخول المدير فقط</p>
+<label>Admin User</label><input id="adminUser" placeholder="admin" autocomplete="off">
+<label>Admin Password / Code</label><input id="adminPass" type="password" placeholder="admin123 / 2026 / OUSSAMA2026" autocomplete="off">
+<p id="adminMsg" style="color:#F87171;font-size:12px;min-height:16px;text-align:center"></p>
+<div class="admin-row"><button class="btn blue" style="margin:0" onclick="doAdminLogin()">دخول Admin</button><button class="btn dark" style="margin:0" onclick="closeAdminModal()">إلغاء</button></div>
+<p style="font-size:10px;color:#7A869F;text-align:center;margin-top:8px">Codes: admin123 • 2026 • OUSSAMA2026 • V35 • ADMIN35 • V38</p>
+</div></div>
+
 <div id="gate">
 <div class="gate-logo">
 <div class="biglogo"><svg viewBox="0 0 48 48" fill="none"><path d="M6 28 L24 8 L42 28 L34 28 L30 22 L24 32 L18 22 L14 28 Z" fill="white"/><rect x="6" y="31" width="36" height="3" rx="1.5" fill="#BFDBFE"/><circle cx="38" cy="12" r="3" fill="#FBBF24"/></svg></div>
@@ -148,15 +176,17 @@ input,select{width:100%;padding:13px;border-radius:11px;border:1px solid #1C2742
 <div class="payopt" id="pay-bank" onclick="selectPay('bank')">
 <div class="bank-logo"><svg viewBox="0 0 120 38" width="110"><rect x="0" y="0" width="120" height="38" rx="8" fill="#FFFFFF"/><rect x="4" y="4" width="112" height="30" rx="6" fill="none" stroke="#D32F2F" stroke-width="1.5"/><text x="60" y="17" text-anchor="middle" font-size="9" font-weight="900" fill="#D32F2F" font-family="Arial">ATTIJARIWAFA</text><text x="60" y="28" text-anchor="middle" font-size="6.5" font-weight="700" fill="#333" font-family="Arial">BANQUE • MAROC</text></svg></div>
 <b>Attijariwafa</b><small>RIB<br>10-30 min</small></div>
-<div class="payopt" id="pay-【entity-paypal¦canonical_name=PayPal】" onclick="selectPay('【entity-paypal¦canonical_name=PayPal】')">
+<div class="payopt" id="pay-paypal" onclick="selectPay('paypal')">
 <div class="bank-logo"><svg viewBox="0 0 120 38" width="110"><rect x="0" y="0" width="120" height="38" rx="8" fill="#FFFFFF"/><text x="60" y="22" text-anchor="middle" font-size="16" font-weight="900" font-family="Arial"><tspan fill="#003087">Pay</tspan><tspan fill="#009CDE">Pal</tspan></text><text x="60" y="32" text-anchor="middle" font-size="6" font-weight="700" fill="#666" font-family="Arial">SECURE PAYMENT</text></svg></div>
 <b>PayPal</b><small>oussamsjdaa<br>@gmail.com</small></div>
 </div>
 <div class="paygrid" style="grid-template-columns:1fr 1fr">
-<div class="payopt" id="pay-cih" onclick="selectPay('cih')">
-<div class="bank-logo"><svg viewBox="0 0 120 38" width="110"><rect x="0" y="0" width="120" height="38" rx="8" fill="#0F2A5A"/><text x="60" y="20" text-anchor="middle" font-size="14" font-weight="900" fill="#fff" font-family="Arial">CIH <tspan fill="#FFC107">BANK</tspan></text><text x="60" y="30" text-anchor="middle" font-size="6.5" font-weight="700" fill="#93C5FD" font-family="Arial">【entity-CIH BANK¦canonical_name=CIH BANK】 • MAROC</text></svg></div>
+<div class="payopt locked" id="pay-cih" onclick="selectPay('cih')">
+<div class="lock-badge"><span class="lock-ic">🔒</span><b>غير متوفر حالياً</b><span>【entity-CIH BANK¦canonical_name=CIH BANK】</span></div>
+<div class="bank-logo"><svg viewBox="0 0 120 38" width="110"><rect x="0" y="0" width="120" height="38" rx="8" fill="#0F2A5A"/><text x="60" y="20" text-anchor="middle" font-size="14" font-weight="900" fill="#fff" font-family="Arial">CIH <tspan fill="#FFC107">BANK</tspan></text><text x="60" y="30" text-anchor="middle" font-size="6.5" font-weight="700" fill="#93C5FD" font-family="Arial"> 【entity-CIH BANK¦canonical_name=CIH BANK】 • MAROC</text></svg></div>
 <b>【entity-CIH Bank¦canonical_name=CIH BANK】</b><small>RIB / App<br>Instant</small></div>
-<div class="payopt" id="pay-bmce" onclick="selectPay('bmce')">
+<div class="payopt locked" id="pay-bmce" onclick="selectPay('bmce')">
+<div class="lock-badge"><span class="lock-ic">🔒</span><b>غير متوفر حالياً</b><span>BMCE / 【entity-BOA¦canonical_name=BOA】</span></div>
 <div class="bank-logo"><svg viewBox="0 0 120 38" width="110"><rect x="0" y="0" width="120" height="38" rx="8" fill="#FFFFFF"/><rect x="4" y="4" width="112" height="30" rx="6" fill="none" stroke="#E65100" stroke-width="1.5"/><text x="60" y="19" text-anchor="middle" font-size="10" font-weight="900" fill="#E65100" font-family="Arial">BMCE BANK</text><text x="60" y="29" text-anchor="middle" font-size="6.5" font-weight="700" fill="#333" font-family="Arial">BANK OF AFRICA</text></svg></div>
 <b>BMCE / 【entity-BOA¦canonical_name=BOA】</b><small>RIB<br>10-30 min</small></div>
 </div>
@@ -172,7 +202,7 @@ input,select{width:100%;padding:13px;border-radius:11px;border:1px solid #1C2742
 <div class="card" style="border-color:#2563EB">
 <div style="display:flex;align-items:center;gap:10px"><span class="ic" style="width:42px;height:42px;font-size:20px;background:#2563EB;border-color:#2563EB;color:#fff">🏆</span><div><h3>Withdraw</h3><p class="muted">From 90 MAD • Receipt mandatory • KYC above 500</p></div><span class="badge bg-b" style="margin-left:auto">FAST</span></div>
 <div class="secure"><div>⚡<b>Fast</b>Same Day</div><div>🛡️<b>Safe</b>Verified</div><div>💵<b>Min 90</b>MAD</div></div>
-<div class="paygrid"><div class="payopt active" id="w-cash" onclick="selectWithdraw('cash')"><div class="bank-logo"><svg viewBox="0 0 120 38" width="110"><rect x="0" y="0" width="120" height="38" rx="8" fill="#E11D48"/><text x="60" y="24" text-anchor="middle" font-size="11" font-weight="900" fill="#fff" font-family="Arial">Cash Plus</text></svg></div><b>Cash Plus</b><small>0762605846<br>Instant</small></div><div class="payopt" id="w-bank" onclick="selectWithdraw('bank')"><div class="bank-logo"><svg viewBox="0 0 120 38" width="110"><rect x="0" y="0" width="120" height="38" rx="8" fill="#fff"/><text x="60" y="22" text-anchor="middle" font-size="9" font-weight="900" fill="#D32F2F" font-family="Arial">ATTIJARIWAFA</text></svg></div><b>Attijariwafa</b><small>RIB<br>10-30 min</small></div><div class="payopt" id="w-paypal" onclick="selectWithdraw('paypal')"><div class="bank-logo"><svg viewBox="0 0 120 38" width="110"><rect x="0" y="0" width="120" height="38" rx="8" fill="#fff"/><text x="60" y="24" text-anchor="middle" font-size="15" font-weight="900" font-family="Arial"><tspan fill="#003087">Pay</tspan><tspan fill="#009CDE">Pal</tspan></text></svg></div><b>PayPal</b><small>Instant<br>Global</small></div></div>
+<div class="paygrid"><div class="payopt active" id="w-cash" onclick="selectWithdraw('cash')"><div class="bank-logo"><svg viewBox="0 0 120 38" width="110"><rect x="0" y="0" width="120" height="38" rx="8" fill="#E11D48"/><text x="60" y="24" text-anchor="middle" font-size="11" font-weight="900" fill="#fff" font-family="Arial">Cash Plus</text></svg></div><b>Cash Plus</b><small>0762605846<br>Instant</small></div><div class="payopt" id="w-bank" onclick="selectWithdraw('bank')"><div class="bank-logo"><svg viewBox="0 0 120 38" width="110"><rect x="0" y="0" width="120" height="38" rx="8" fill="#fff"/><text x="60" y="22" text-anchor="middle" font-size="9" font-weight="900" fill="#D32F2F" font-family="Arial">ATTIJARIWAFA</text></svg></div><b>Attijariwafa</b><small>RIB<br>10-30 min</small></div><div class="payopt" id="w-paypal" onclick="selectWithdraw('paypal')"><div class="bank-logo"><svg viewBox="0 0 120 38" width="110"><rect x="0" y="0" width="120" height="38" rx="8" fill="#fff"/><text x="60" y="24" text-anchor="middle" font-size="15" font-weight="900" font-family="Arial"><tspan fill="#003087">Pay</tspan><tspan fill="#009CDE">Pal</tspan></text></svg></div><b>【entity-PayPal¦canonical_name=PayPal】</b><small>Instant<br>Global</small></div></div>
 <label>Amount MAD — Min 90</label><input id="wdAmt" type="number" placeholder="Min 90">
 <div class="amtgrid"><button onclick="setWd(90,this)">90</button><button onclick="setWd(200,this)">200</button><button onclick="setWd(500,this)">500</button><button onclick="setWd(1000,this)">1000</button></div>
 <div class="feerow"><span>Available</span><b id="availBal">0.00 MAD</b></div><div class="feerow"><span>Fee</span><b style="color:#22C55E">0 MAD — FREE</b></div><div class="feerow"><span>You receive</span><b id="wdTotal" style="color:#FBBF24">0 MAD</b></div>
@@ -184,11 +214,15 @@ input,select{width:100%;padding:13px;border-radius:11px;border:1px solid #1C2742
 </div>
 <div id="p-login" class="page"><div class="card"><b id="accPhone">—</b><br><span class="muted" id="accType">Logged in</span><p style="margin-top:8px">Balance: <b id="accBal" style="color:#22C55E">0 MAD</b> • Bonus: <b id="accBonus" style="color:#FBBF24">0 MAD</b></p><div class="kpi" style="margin-top:10px"><div><b id="statBets">0</b><small>BETS</small></div><div><b id="statWins">0</b><small>WINS</small></div><div><b id="statWinRate">0%</b><small>WIN RATE</small></div></div><button class="btn dark" onclick="show('support',document.querySelectorAll('.bottom button')[4])">Support / KYC</button><button class="btn red" onclick="doLogout()">Logout</button></div></div>
 <div id="p-support" class="page"><div class="card"><h3 style="display:flex;align-items:center;gap:8px"><span class="ic">💬</span> Customer Service — 24/7</h3><p>Morocco: <b>0762605846</b><br>International: <b>+49 1573 3564425</b></p><button class="btn green" onclick="window.open('https://wa.me/212762605846')">WhatsApp Morocco</button><button class="btn dark" onclick="window.open('https://wa.me/4915733564425')">WhatsApp International</button></div><div class="card"><h3 style="display:flex;align-items:center;gap:8px"><span class="ic">🪪</span> KYC Verification</h3><p class="muted">Required above 500 MAD</p><label>ID Front</label><input type="file"><label>ID Back</label><input type="file"><label>Selfie</label><input type="file"><button class="btn blue" onclick="showToast('KYC sent - Pending Review')">Submit KYC</button></div></div>
-<div id="p-admin" class="page"><div class="card"><h3>Admin Panel</h3><div class="kpi"><div><b id="aPlayers">0</b><small>PLAYERS</small></div><div><b id="aDeposits">0</b><small>DEPOSITS</small></div><div><b id="aWithdraws">0</b><small>WITHDRAWALS</small></div></div><div id="adminData" style="font-size:13px;line-height:1.7;margin-top:10px"></div><label>Unlock bonus — phone</label><input id="unlockPhone" placeholder="06XXXXXXXX"><button class="btn blue" onclick="unlockBonus()">Unlock Bonus</button><button class="btn dark" onclick="show('aviator',document.querySelector('.bottom button'))">Back</button></div></div>
+<div id="p-admin" class="page"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>🔐 Admin Panel</h3><button class="btn red" style="width:auto;padding:8px 12px;margin:0" onclick="adminLogout()">Logout Admin</button></div>
+<div class="kpi" style="margin-top:12px"><div><b id="aPlayers">0</b><small>PLAYERS</small></div><div><b id="aDeposits">0</b><small>DEPOSITS</small></div><div><b id="aWithdraws">0</b><small>WITHDRAWALS</small></div></div>
+<div class="tabs" style="margin-top:12px"><button class="active" onclick="adminTab('all',this)">All</button><button onclick="adminTab('deposits',this)">Deposits</button><button onclick="adminTab('withdraws',this)">Withdraws</button><button onclick="adminTab('players',this)">Players</button></div>
+<div id="adminData" style="font-size:13px;line-height:1.7;margin-top:10px"></div>
+<label style="margin-top:12px">Unlock bonus — phone</label><input id="unlockPhone" placeholder="06XXXXXXXX"><button class="btn blue" onclick="unlockBonus()">Unlock Bonus</button><button class="btn dark" onclick="show('aviator',document.querySelector('.bottom button'))">Back to Game</button></div></div>
 <nav class="bottom"><button class="active" onclick="show('aviator',this)"><span style="font-size:18px">✈️</span>Aviator</button><button onclick="show('deposit',this)"><span style="font-size:18px">💰</span>Deposit</button><button onclick="show('withdraw',this)"><span style="font-size:18px">🏆</span>Withdraw</button><button onclick="show('login',this)"><span style="font-size:18px">👤</span>Me</button><button onclick="show('support',this)"><span style="font-size:18px">💬</span>Support</button></nav>
 </div>
 <script>
-let bal=0,bonus=0,wagered=0,wagerNeed=0,mult=1,flying=false,bets={1:null,2:null},clicks=0,currentUser=null,isGuest=false,liveFilter='all',payMethod='Cash Plus — 0762605846',wdMethod='Cash Plus',rounds=0,biggest=0,totalBets=0,totalWins=0;
+let bal=0,bonus=0,wagered=0,wagerNeed=0,mult=1,flying=false,bets={1:null,2:null},clicks=0,currentUser=null,isGuest=false,liveFilter='all',payMethod='Cash Plus — 0762605846',wdMethod='Cash Plus',rounds=0,biggest=0,totalBets=0,totalWins=0,adminTabNow='all',isAdmin=false;
 let users={};let deposits=[];let withdraws=[];let hist=[2.14,1.02,8.45,1.32,3.10,1.00,12.40,2.00,1.45,4.20,1.10,22.50];
 try{users=JSON.parse(localStorage.getItem('1g_users')||'{}');deposits=JSON.parse(localStorage.getItem('1g_deposits')||'[]');withdraws=JSON.parse(localStorage.getItem('1g_withdraws')||'[]');hist=JSON.parse(localStorage.getItem('1g_hist')||JSON.stringify(hist));}catch(e){}
 const names=["Youssef","Salma","Omar","Aya","Mehdi","Imane","Karim","Fatima Zahra","Anas","Nour","Hamza","Sara","Adam","Khadija","Reda","Meryem","Oussama","Hajar","Bilal","Chaimae"];
@@ -223,19 +257,77 @@ function updateLiveWin(){let total=0,any=false;[1,2].forEach(n=>{let pill=docume
 function filterLive(f,btn){liveFilter=f;document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');renderLive()}
 function renderLive(){let h='';let cnt=280+Math.floor(Math.random()*80);document.getElementById('liveCount').textContent=cnt;document.getElementById('online').textContent=cnt;for(let i=0;i<9;i++){let nm=names[Math.floor(Math.random()*names.length)];let amt=[1,2,5,10,20,50,100][Math.floor(Math.random()*7)];let m=(Math.random()*6+1.1).toFixed(2);let w=Math.random()>0.5;if(liveFilter==='win'&&!w)continue;if(liveFilter==='lose'&&w)continue;h+='<div class="live-row"><span style="display:flex;align-items:center"><span class="av">'+nm[0]+'</span>'+nm+'</span><span>'+amt+' MAD @ '+m+'x</span><span style="color:'+(w?'#22C55E':'#F87171')+';font-weight:800">'+(w?'WIN +'+(amt*parseFloat(m)).toFixed(0):'LOSS')+'</span></div>'}document.getElementById('live').innerHTML=h}
 function renderHist(){document.getElementById('history').innerHTML=hist.slice(-16).map(v=>'<span class="'+(v>=10?'hy':v>=2?'hg':'hr')+'">'+v.toFixed(2)+'x</span>').join('')}
-function selectPay(t){document.querySelectorAll('#p-deposit .payopt').forEach(e=>e.classList.remove('active'));if(t==='cash'){document.getElementById('pay-cash').classList.add('active');payMethod='Cash Plus — 0762605846';document.getElementById('bankTitle').textContent='Cash Plus — 0762605846';document.getElementById('bankDetail').innerHTML='Send to: <b>0762605846</b> — Account: <b>898788347</b>';}if(t==='bank'){document.getElementById('pay-bank').classList.add('active');payMethod='Attijariwafa — RIB';document.getElementById('bankTitle').textContent='Attijariwafa — OUSSAMA JDAA';document.getElementById('bankDetail').innerHTML='RIB: <b>007330001272330040118055</b> — Name: <b>OUSSAMA JDAA</b>';}if(t==='paypal'){document.getElementById('pay-paypal').classList.add('active');payMethod='PayPal — oussamsjdaa@gmail.com';document.getElementById('bankTitle').textContent='PayPal — oussamsjdaa@gmail.com';document.getElementById('bankDetail').innerHTML='Send to: <b>oussamsjdaa@gmail.com</b>';}if(t==='cih'){document.getElementById('pay-cih').classList.add('active');payMethod='CIH Bank';document.getElementById('bankTitle').textContent='CIH Bank';document.getElementById('bankDetail').innerHTML='Send to CIH — Contact support for RIB: <b>0762605846</b>';}if(t==='bmce'){document.getElementById('pay-bmce').classList.add('active');payMethod='BMCE / BOA';document.getElementById('bankTitle').textContent='BMCE / Bank of Africa';document.getElementById('bankDetail').innerHTML='Send to BMCE — Contact support for RIB: <b>0762605846</b>';}}
+/* ===== BANKS - CIH / BMCE LOCKED ===== */
+function selectPay(t){
+if(t==='cih'||t==='bmce'){showToast('🔒 غير متوفر حالياً');return}
+document.querySelectorAll('#p-deposit .payopt:not(.locked)').forEach(e=>e.classList.remove('active'));
+if(t==='cash'){document.getElementById('pay-cash').classList.add('active');payMethod='Cash Plus — 0762605846';document.getElementById('bankTitle').textContent='Cash Plus — 0762605846';document.getElementById('bankDetail').innerHTML='Send to: <b>0762605846</b> — Account: <b>898788347</b>';}
+if(t==='bank'){document.getElementById('pay-bank').classList.add('active');payMethod='Attijariwafa — RIB';document.getElementById('bankTitle').textContent='Attijariwafa — OUSSAMA JDAA';document.getElementById('bankDetail').innerHTML='RIB: <b>007330001272330040118055</b> — Name: <b>OUSSAMA JDAA</b>';}
+if(t==='paypal'){document.getElementById('pay-paypal').classList.add('active');payMethod='PayPal — oussamsjdaa@gmail.com';document.getElementById('bankTitle').textContent='PayPal — oussamsjdaa@gmail.com';document.getElementById('bankDetail').innerHTML='Send to: <b>oussamsjdaa@gmail.com</b>';}
+}
 function selectWithdraw(t){document.querySelectorAll('#p-withdraw .payopt').forEach(e=>e.classList.remove('active'));if(t==='cash'){document.getElementById('w-cash').classList.add('active');wdMethod='Cash Plus';}if(t==='bank'){document.getElementById('w-bank').classList.add('active');wdMethod='Attijariwafa';}if(t==='paypal'){document.getElementById('w-paypal').classList.add('active');wdMethod='PayPal';}}
 function copyBank(){try{navigator.clipboard.writeText(document.getElementById('bankDetail').innerText);}catch(e){}showToast('Copied')}
 function setDep(v,btn){document.querySelectorAll('#p-deposit .amtgrid button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');if(v>0){document.getElementById('depAmt').value=v;updateFee()}else{document.getElementById('depAmt').value='';document.getElementById('depAmt').focus()}}
 function setWd(v,btn){document.getElementById('wdAmt').value=v;document.getElementById('wdTotal').textContent=v+' MAD'}
 function updateFee(){let v=parseFloat(document.getElementById('depAmt').value)||0;document.getElementById('feeAmt').textContent=v+' MAD';document.getElementById('bonusPreview').textContent=(currentUser&&users[currentUser]&&users[currentUser].firstDeposit?v*0.5:0)+' MAD';document.getElementById('feeTotal').textContent=v+' MAD'}
 document.getElementById('depAmt').addEventListener('input',updateFee);document.getElementById('wdAmt').addEventListener('input',e=>{document.getElementById('wdTotal').textContent=(e.target.value||0)+' MAD'});document.getElementById('depFile').addEventListener('change',e=>{document.getElementById('depFileName').textContent=e.target.files[0]?'✅ '+e.target.files[0].name:''});document.getElementById('wdFile').addEventListener('change',e=>{document.getElementById('wdFileName').textContent=e.target.files[0]?'✅ '+e.target.files[0].name:''});
-function sendDeposit(){if(isGuest)return showToast('Guest cannot deposit');let amt=parseFloat(document.getElementById('depAmt').value);if(!amt||amt<50||amt>5000)return showToast('Deposit 50-5000');if(!currentUser)return showToast('Login first');if(!document.getElementById('depFile').files[0])return showToast('Upload receipt — mandatory');let isFirst=users[currentUser].firstDeposit;deposits.push({phone:currentUser,method:payMethod,amt:amt,status:'pending'});save();if(isFirst){users[currentUser].firstDeposit=false;bonus+=amt*0.5;wagerNeed+=amt*10;updateBal()}showToast('Deposit sent — Pending Review');renderMy()}
-function sendWithdraw(){if(isGuest)return showToast('Guest cannot withdraw');let amt=parseFloat(document.getElementById('wdAmt').value);if(!amt||amt<90)return showToast('From 90 MAD');if(!currentUser)return showToast('Login first');if(amt>bal)return showToast('No balance');if(amt>500)return showToast('KYC required above 500');if(!document.getElementById('wdFile').files[0])return showToast('Upload receipt — mandatory');bal-=amt;updateBal();withdraws.push({phone:currentUser,amt:amt,method:wdMethod+' — '+document.getElementById('wdInfo').value,status:'pending'});save();showToast('Withdrawal sent');renderMy()}
-function unlockBonus(){let ph=document.getElementById('unlockPhone').value.trim();if(!users[ph])return showToast('No player');let b=users[ph].bonus||0;if(ph===currentUser){bal+=b;bonus=0;wagerNeed=0;wagered=0;updateBal()}users[ph].bonus=0;users[ph].wagerNeed=0;users[ph].wagered=0;save();showToast('Bonus unlocked')}
+function sendDeposit(){if(isGuest)return showToast('Guest cannot deposit');let amt=parseFloat(document.getElementById('depAmt').value);if(!amt||amt<50||amt>5000)return showToast('Deposit 50-5000');if(!currentUser)return showToast('Login first');if(!document.getElementById('depFile').files[0])return showToast('Upload receipt — mandatory');let isFirst=users[currentUser].firstDeposit;deposits.push({phone:currentUser,method:payMethod,amt:amt,status:'pending'});save();if(isFirst){users[currentUser].firstDeposit=false;bonus+=amt*0.5;wagerNeed+=amt*10;updateBal()}showToast('Deposit sent — Pending Review');renderMy();renderAdmin()}
+function sendWithdraw(){if(isGuest)return showToast('Guest cannot withdraw');let amt=parseFloat(document.getElementById('wdAmt').value);if(!amt||amt<90)return showToast('From 90 MAD');if(!currentUser)return showToast('Login first');if(amt>bal)return showToast('No balance');if(amt>500)return showToast('KYC required above 500');if(!document.getElementById('wdFile').files[0])return showToast('Upload receipt — mandatory');bal-=amt;updateBal();withdraws.push({phone:currentUser,amt:amt,method:wdMethod+' — '+document.getElementById('wdInfo').value,status:'pending'});save();showToast('Withdrawal sent');renderMy();renderAdmin()}
+/* ===== ADMIN - FIXED ===== */
+function openAdminModal(){document.getElementById('adminModal').classList.add('show');document.getElementById('adminMsg').textContent='';setTimeout(()=>document.getElementById('adminUser').focus(),100)}
+function closeAdminModal(){document.getElementById('adminModal').classList.remove('show');clicks=0}
+function doAdminLogin(){
+let u=document.getElementById('adminUser').value.trim();
+let p=document.getElementById('adminPass').value.trim();
+let validCodes=['admin123','2026','OUSSAMA2026','V35','ADMIN35','V38'];
+if(u.toLowerCase()==='admin' && validCodes.includes(p)){
+isAdmin=true;closeAdminModal();renderAdmin();show('admin',null);showToast('Welcome Admin ✅');
+}else{document.getElementById('adminMsg').textContent='Wrong Admin User / Code';}
+}
+function adminLogout(){isAdmin=false;showToast('Admin logged out');show('aviator',document.querySelector('.bottom button'))}
+function adminTab(t,btn){adminTabNow=t;document.querySelectorAll('#p-admin .tabs button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');renderAdmin()}
+function renderAdmin(){
+document.getElementById('aPlayers').textContent=Object.keys(users).length;
+document.getElementById('aDeposits').textContent=deposits.length;
+document.getElementById('aWithdraws').textContent=withdraws.length;
+let html='';
+if(adminTabNow==='all'||adminTabNow==='deposits'){
+html+='<b style="color:#3B82F6">— DEPOSITS —</b>';
+if(!deposits.length) html+='<div class="muted">No deposits</div>';
+deposits.forEach((d,i)=>{html+='<div class="admin-item">💰 <b>'+d.phone+'</b> — '+d.amt+' MAD<br><span class="muted">'+d.method+'</span><br>Status: <b style="color:'+(d.status==='approved'?'#22C55E':d.status==='rejected'?'#F87171':'#FBBF24')+'">'+d.status+'</b><div class="row"><button class="green" onclick="adminApproveDeposit('+i+')">✅ Approve</button><button class="red" onclick="adminRejectDeposit('+i+')">❌ Reject</button></div></div>'});
+}
+if(adminTabNow==='all'||adminTabNow==='withdraws'){
+html+='<b style="color:#FBBF24">— WITHDRAWS —</b>';
+if(!withdraws.length) html+='<div class="muted">No withdraws</div>';
+withdraws.forEach((w,i)=>{html+='<div class="admin-item">🏆 <b>'+w.phone+'</b> — '+w.amt+' MAD<br><span class="muted">'+w.method+'</span><br>Status: <b style="color:'+(w.status==='approved'?'#22C55E':w.status==='rejected'?'#F87171':'#FBBF24')+'">'+w.status+'</b><div class="row"><button class="green" onclick="adminApproveWithdraw('+i+')">✅ Approve</button><button class="red" onclick="adminRejectWithdraw('+i+')">❌ Reject</button></div></div>'});
+}
+if(adminTabNow==='all'||adminTabNow==='players'){
+html+='<b style="color:#22C55E">— PLAYERS —</b>';
+if(!Object.keys(users).length) html+='<div class="muted">No players</div>';
+Object.keys(users).forEach(ph=>{html+='<div class="admin-item">👤 <b>'+ph+'</b><br>Balance: <b>'+(users[ph].bal||0)+' MAD</b> • Bonus: <b>'+(users[ph].bonus||0)+' MAD</b></div>'});
+}
+document.getElementById('adminData').innerHTML=html||'<div class="muted">No data yet</div>';
+}
+function adminApproveDeposit(i){
+let d=deposits[i];if(!d)return;
+if(d.status==='approved')return showToast('Already approved');
+d.status='approved';if(users[d.phone]){users[d.phone].bal=(users[d.phone].bal||0)+d.amt;if(d.phone===currentUser){bal=users[d.phone].bal;updateBal()}}
+save();renderAdmin();renderMy();showToast('Deposit Approved +'+d.amt+' MAD');
+}
+function adminRejectDeposit(i){deposits[i].status='rejected';save();renderAdmin();showToast('Deposit Rejected')}
+function adminApproveWithdraw(i){withdraws[i].status='approved';save();renderAdmin();showToast('Withdraw Approved')}
+function adminRejectWithdraw(i){let w=withdraws[i];w.status='rejected';if(users[w.phone]){users[w.phone].bal=(users[w.phone].bal||0)+w.amt;if(w.phone===currentUser){bal=users[w.phone].bal;updateBal()}}save();renderAdmin();showToast('Withdraw Rejected — Refunded')}
+function unlockBonus(){let ph=document.getElementById('unlockPhone').value.trim();if(!users[ph])return showToast('No player');let b=users[ph].bonus||0;if(ph===currentUser){bal+=b;bonus=0;wagerNeed=0;wagered=0;updateBal()}users[ph].bonus=0;users[ph].wagerNeed=0;users[ph].wagered=0;save();renderAdmin();showToast('Bonus unlocked')}
 function newRound(){let r=Math.random()*1000;let crash;if(r<1)crash=80+Math.random()*200;else if(r<8)crash=10+Math.random()*30;else if(r<45)crash=2+Math.random()*8;else crash=1+Math.random()*1.2;let crashT=Math.log(crash)/0.055;if(crashT<2)crashT=2;flying=false;mult=1;updateLiveWin();document.getElementById('mult').innerHTML='1.00x<small id="multSub">WAITING FOR NEXT ROUND</small>';document.getElementById('phase').textContent='— WAITING —';document.getElementById('status').textContent='Place your bet — Next round soon';document.getElementById('timer').textContent='WAITING';planeWrap.style.left='3%';planeWrap.style.bottom='10%';planeWrap.style.transform='rotate(0deg)';planeWrap.style.display='block';boom.classList.remove('show');drawCurve();let wait=5;let wi=setInterval(()=>{document.getElementById('timer').textContent=wait+'s';wait--;if(wait<0){clearInterval(wi);startFlight(crash,crashT)}},1000)}
 function startFlight(crashVal,crashT){flying=true;rounds++;let start=Date.now();document.getElementById('phase').textContent='TAKEOFF — ROLLING';document.getElementById('status').textContent='Flying UP... Cash Out before it flies away!';[1,2].forEach(n=>{if(document.getElementById('autoBet'+n).checked&&currentUser&&!bets[n]){let a=parseFloat(document.getElementById('a'+n).value);if(a&&bal>=a)placeBet(n)}});let iv=setInterval(()=>{let t=(Date.now()-start)/1000;mult=realMult(t);if(t<2)document.getElementById('phase').textContent='TAKEOFF — ROLLING';else if(t<5)document.getElementById('phase').textContent='CLIMBING — UP ONLY';else if(mult<2)document.getElementById('phase').textContent='FLYING — GOING UP';else if(mult<5)document.getElementById('phase').textContent='ACCELERATING UP';else document.getElementById('phase').textContent='HIGH — DANGER!';document.getElementById('mult').innerHTML=mult.toFixed(2)+'x<small id="multSub">'+t.toFixed(1)+'s • FLYING UP</small>';document.getElementById('mult').style.color=mult>=10?'#FBBF24':mult>=2?'#22C55E':'#F87171';document.getElementById('timer').textContent=t.toFixed(1)+'s';updatePlanePos(t,crashT);drawCurve();updateLiveWin();[1,2].forEach(n=>{let auto=parseFloat(document.getElementById('auto'+n).value);if(bets[n]&&bets[n].active&&mult>=auto)cashOut(n)});if(t>=crashT){clearInterval(iv);flying=false;document.getElementById('phase').textContent='FLEW AWAY UP';document.getElementById('status').textContent='Flew Away UP @ '+crashVal.toFixed(2)+'x';document.getElementById('mult').innerHTML=crashVal.toFixed(2)+'x<small>FLEW AWAY UP</small>';showBoom(t,crashT);hist.push(parseFloat(crashVal.toFixed(2)));if(hist.length>30)hist.shift();save();renderHist();updateBal();updateLiveWin();[1,2].forEach(n=>{if(bets[n])bets[n].active=false});setTimeout(newRound,3500)}},50)}
-document.getElementById('logo').addEventListener('click',()=>{clicks++;if(clicks>=5){let u=prompt('Admin user');let p=prompt('Admin password');if(u==='admin'&&(p==='admin123'||p==='2026'||p==='OUSSAMA2026'||p==='V35'||p==='ADMIN35'||p==='V38')){document.getElementById('aPlayers').textContent=Object.keys(users).length;document.getElementById('aDeposits').textContent=deposits.length;document.getElementById('aWithdraws').textContent=withdraws.length;let html='';deposits.forEach((d,i)=>{html+='Deposit '+i+' — '+d.phone+' — '+d.amt+' MAD — '+d.status+'<br>'});withdraws.forEach((w,i)=>{html+='Withdraw '+i+' — '+w.phone+' — '+w.amt+' MAD — '+w.status+'<br>'});Object.keys(users).forEach(ph=>{html+='Player '+ph+' — Bal '+(users[ph].bal||0)+' — Bonus '+(users[ph].bonus||0)+'<br>'});document.getElementById('adminData').innerHTML=html||'No data yet';show('admin',null)}else showToast('Wrong admin');clicks=0}});
+// ===== 5 CLICKS LOGO = ADMIN - FIXED =====
+document.getElementById('logo').addEventListener('click',function(e){
+e.preventDefault();e.stopPropagation();
+clicks++;console.log('logo clicks',clicks);
+if(clicks>=5){clicks=0;openAdminModal()}
+setTimeout(()=>{if(clicks>0 && clicks<5) clicks=0},3000);
+});
+document.getElementById('adminModal').addEventListener('click',function(e){if(e.target.id==='adminModal')closeAdminModal()});
 renderHist();renderLive();setInterval(renderLive,8000);drawCurve();newRound();
 </script>
 </body>
